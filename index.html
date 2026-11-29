@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarnim Jain · Product</title>
+<meta name="description" content="Swarnim Jain: product and GTM case studies in fintech, voice AI onboarding, clinical-trial operations, investor matching and GPS-independent drone navigation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="#top">Swarnim Jain</a>
+ <a href="#work">Work</a>
+ <a href="#about">About</a>
+ <a href="#contact">Contact</a>
+</div></nav>
+
+<!-- ================= HERO ================= -->
+<header class="band" id="top"><div class="wrap hero">
+ <h1>Swarnim Jain</h1>
+ <p class="lede">I build products around hard technology: AI with guardrails, decisions people can trust, and the go-to-market that gets them used. Most cases below come with a working prototype you can try.</p>
+ <div class="facts">
+  <span><b>BITS Pilani</b> · B.E. + M.Sc., Data Science minor · 2027</span>
+  <span><b>Product internships</b> · Axis Bank, SYNRA, LeMiCi IQ</span>
+  <span><b>Grand Finalist</b> · Novartis NEST 2.0</span>
+ </div>
+ <div class="btns"><a class="btn primary" href="#work">See the work</a><a class="btn" href="https://linkedin.com/in/swarnim-jain-bitspilani">LinkedIn</a><a class="btn" href="#contact">Contact</a></div>
+ <div class="strip" aria-label="Headline results">
+  <div><b>−59%</b><span>time-to-answer, Axis Bank GenAI workspace (12-user test)</span></div>
+  <div><b>Top 5 / 33,000+</b><span>Novartis NEST 2.0, with an internship offer</span></div>
+  <div><b>+25%</b><span>task completion after an 83-user A/B test, LeMiCi IQ</span></div>
+  <div><b>~12 cm</b><span>drone localisation error without GPS, SYNRA</span></div>
+ </div>
+</div></header>
+
+<!-- ================= WORK ================= -->
+<section class="band steel" id="work"><div class="wrap">
+ <div class="sechead">
+  <div><h2>Case studies</h2><p style="margin-top:8px">Pick one to read the story. Most have a prototype to try.</p></div>
+  <div class="filters" role="group" aria-label="Filter case studies" id="filters">
+   <button type="button" data-f="all" aria-pressed="true">All</button>
+   <button type="button" data-f="ai" aria-pressed="false">AI products</button>
+   <button type="button" data-f="strategy" aria-pressed="false">Strategy &amp; GTM</button>
+   <button type="button" data-f="fintech" aria-pressed="false">Fintech</button>
+   <button type="button" data-f="health" aria-pressed="false">Health</button>
+   <button type="button" data-f="deeptech" aria-pressed="false">Deep tech</button>
+  </div>
+ </div>
+
+ <div class="cases" id="cases">
+  <article class="case" data-t="ai fintech">
+   <div class="shot"><img src="assets/img/axis.jpg" alt="Financial Decision Studio prototype: question pane, decision workspace and action pane" loading="lazy"></div>
+   <div class="body">
+    <div class="co"><span>Axis Bank · Internet banking</span><span>GenAI Product Intern · 2026</span></div>
+    <h3><a href="work/axis/index.html">An AI query bar that opens only the screens a money decision needs</a></h3>
+    <div class="num"><b>11.2 → 4.6 min</b><span>time-to-answer · adopted by VP – Retail Channels</span></div>
+    <p>Customers left internet banking for fintech apps to weigh prepaying a loan against investing. I designed a GenAI workspace that routes each question to 2–3 of 6 modules, with guardrails so it can't invent a number.</p>
+    <div class="foot"><div class="tags"><span class="tag">GenAI</span><span class="tag">Fintech</span><span class="tag">User research</span></div><a class="go" href="axis/index.html">Try prototype →</a></div>
+   </div>
+  </article>
+
+  <article class="case" data-t="ai fintech strategy">
+   <div class="shot"><img src="assets/img/axis-pos.jpg" alt="Design concept: a merchant onboarding form with five fields filled automatically and a Sarvam AI copilot answering in Hindi" loading="lazy"></div>
+   <div class="body">
+    <div class="co"><span>Axis Bank · Merchant POS onboarding</span><span>GenAI Product Intern · 2026</span></div>
+    <h3><a href="work/axis-pos/index.html">A voice copilot that helps small merchants sign up in their own language</a></h3>
+    <div class="num"><b>12 → 7</b><span>fields a merchant types · design proposed for production</span></div>
+    <p>Merchants stall in self-serve POS signup over English forms and paperwork, not eligibility. I designed a Sarvam AI voice and text copilot, OCR auto-fill and consented auto-fetch inside the existing journey, with every decision left to the bank.</p>
+    <div class="foot"><div class="tags"><span class="tag">Voice AI</span><span class="tag">Fintech</span><span class="tag">Onboarding</span></div><a class="go" href="work/axis-pos/index.html">Read the case →</a></div>
+   </div>
+  </article>
+
+  <article class="case" data-t="ai health">
+   <div class="shot"><img src="assets/img/novartis.jpg" alt="NEST 2.0 dashboard: Command Center with portfolio KPIs and study health matrix" loading="lazy"></div>
+   <div class="body">
+    <div class="co"><span>Novartis NEST 2.0</span><span>Two-person team · 2026</span></div>
+    <h3><a href="work/novartis/index.html">From 21,638 clinical-trial alerts to one explained decision per subject</a></h3>
+    <div class="num"><b>Top 5 / 33,000+</b><span>Grand Finalist · internship offer</span></div>
+    <p>A governance engine for 57,997 trial subjects: an 8-part data-quality score, risk on its own axis, and a 4×4 priority matrix with SLAs. It caught 3,903 subjects that looked perfect but carried a critical risk.</p>
+    <div class="foot"><div class="tags"><span class="tag">Data platform</span><span class="tag">Health</span><span class="tag">Explainable rules</span></div><a class="go" href="novartis/index.html">Open dashboard →</a></div>
+   </div>
+  </article>
+
+  <article class="case" data-t="ai strategy">
+   <div class="shot"><img src="assets/img/lemici.jpg" alt="Investor matcher demo with ranked investors and sourced reasons" loading="lazy"></div>
+   <div class="body">
+    <div class="co"><span>LeMiCi IQ</span><span>Product Management Intern · 2025</span></div>
+    <h3><a href="work/lemici/index.html">Investor–startup matching that shows its sources</a></h3>
+    <div class="num"><b>+25%</b><span>task completion · 83-user A/B test</span></div>
+    <p>I sized India's early-stage market, benchmarked 3 rival platforms and owned the PRDs for an AI matcher: rule-based ranking, LLM-drafted profiles, and a cited reason behind every match.</p>
+    <div class="foot"><div class="tags"><span class="tag">Marketplace</span><span class="tag">Market sizing</span><span class="tag">A/B testing</span></div><a class="go" href="work/lemici/index.html#prototype">Try prototype →</a></div>
+   </div>
+  </article>
+
+  <article class="case" data-t="ai fintech strategy">
+   <div class="shot"><img src="assets/img/angelone.jpg" alt="AngelOne case study cover: Start here, a first investment with no surprises" loading="lazy"></div>
+   <div class="body">
+    <div class="co"><span>AngelOne · independent case study</span><span>2026</span></div>
+    <h3><a href="work/angelone/index.html">A first investment with no surprises</a></h3>
+    <div class="num"><b>+157%</b><span>rise a ₹15 share needs just to cover the cost of selling</span></div>
+    <p>The beginner path steers first-timers to cheap, popular stocks. I redesigned the choice so people compare a fund, an index ETF and a stock for their own amount, mapped how six kinds of first-timer should be guided, and designed an AI layer that understands a first-timer's own words, in Hindi or English, without ever picking a stock.</p>
+    <div class="foot"><div class="tags"><span class="tag">Fintech</span><span class="tag">AI layer</span><span class="tag">Activation</span></div><a class="go" href="https://claude.ai/artifact/WneHVMYJUdmaD6gd2SXNjJ">Try prototype →</a></div>
+   </div>
+  </article>
+
+  <article class="case" data-t="deeptech strategy">
+   <div class="shot"><img src="assets/img/drone.jpg" alt="Simulation of a drone route after GPS loss: inertial-only drifts, camera fusion holds" loading="lazy"></div>
+   <div class="body">
+    <div class="co"><span>SYNRA (Station F Future 40) · BITS Pilani</span><span>2024–2026</span></div>
+    <h3><a href="work/drone/index.html">GPS-independent drones: from a winning plan to a working pipeline and a GTM</a></h3>
+    <div class="num"><b>~12 cm</b><span>error vs laser-scan truth · ranked 1st at Nucleus</span></div>
+    <p>One problem across three chapters: a first-place business plan, a campus drone programme I led, and edge-AI localisation plus an India-first go-to-market at a Japanese startup.</p>
+    <div class="foot"><div class="tags"><span class="tag">Edge AI</span><span class="tag">GTM</span><span class="tag">Hardware</span></div><a class="go" href="work/drone/index.html#prototype">Try simulation →</a></div>
+   </div>
+  </article>
+ </div>
+
+ <div class="mini" id="mini">
+  <div class="card case-mini" data-t="ai fintech"><span class="tag">AI build</span><h3><a href="work/ai-builds/index.html">MoneyPilot and AgentDesk</a></h3><div class="k">90% → 60% vs 81%</div><p>What happens to keyword routing on rephrased questions, and how an LLM router holds up.</p></div>
+  <div class="card case-mini" data-t="strategy"><span class="tag">Strategy</span><h3><a href="work/strategy/index.html">Zepto: the ₹37 per-order loss</a></h3><div class="k">₹37 / order</div><p>Why a quick-commerce loss is a basket problem, not a delivery problem.</p></div>
+  <div class="card case-mini" data-t="strategy"><span class="tag">GTM</span><h3><a href="work/strategy/index.html#garsi">Garsi Exports: opening Sri Lanka</a></h3><div class="k">₹25L</div><p>First orders from a new export market: 3 of 40 B2B prospects closed.</p></div>
+ </div>
+</div></section>
+
+<!-- ================= ABOUT ================= -->
+<section class="band" id="about"><div class="wrap about">
+ <div>
+  <h2 style="font-size:clamp(30px,4vw,44px)">About</h2>
+  <p style="margin-top:16px">I study manufacturing engineering and biological sciences at BITS Pilani with a data-science minor, and I'm writing my Master's thesis on real-time surgical tissue simulation. My work sits where engineering meets a business decision: I like knowing how the technology works well enough to make the trade-off, and then shipping something people actually use.</p>
+  <div class="principles">
+   <div><b>Evidence before building</b><span>Interviews, surveys, reviews and usage data first, as at Axis (15 interviews, 220 survey responses, 1,200+ reviews).</span></div>
+   <div><b>AI that routes, not invents</b><span>LLMs read and draft; deterministic code does the maths and the decisions.</span></div>
+   <div><b>Explain every decision</b><span>Each score, rank or match comes with its reason and its source.</span></div>
+  </div>
+ </div>
+ <div>
+  <h3 style="font-size:20px;margin-bottom:6px">Experience</h3>
+  <ul class="tl">
+   <li><span class="when">May–Jul 2026</span><div><b><a href="work/axis/index.html">Axis Bank</a></b> · GenAI Product Intern, Business Solutions Group</div></li>
+   <li><span class="when">Dec 2025–Aug 2026</span><div><b><a href="work/drone/index.html">SYNRA</a></b> · Embedded AI &amp; Product Strategy Intern, founding team (NEDO Tech &amp; IJBT fellowships, Govt. of Japan)</div></li>
+   <li><span class="when">Nov–Dec 2025</span><div><b><a href="work/lemici/index.html">LeMiCi IQ</a></b> · Product Management Intern</div></li>
+   <li><span class="when">Jun–Jul 2025</span><div><b>RoboBionics</b> · Machine Learning Intern (bio-signals for prosthetics)</div></li>
+   <li><span class="when">Feb–Apr 2025</span><div><b><a href="work/strategy/index.html#garsi">Garsi Exports</a></b> · Founder's Office Intern</div></li>
+   <li><span class="when">May–Jul 2024</span><div><b>Siemens Ltd</b> · Automation &amp; Data Analysis Intern (UiPath bot, 30% less manual review, still live)</div></li>
+  </ul>
+  <h3 style="font-size:20px;margin:26px 0 6px">Leadership and research</h3>
+  <ul class="tl">
+   <li><span class="when">Robocon</span><div>Secretary · led 25 members, won a ₹2L grant, set up the campus's first drone testing facility</div></li>
+   <li><span class="when">ACM-W</span><div>Project &amp; Recruitment Head · AI karaoke event (1K+ participants), NVIDIA ML workshop</div></li>
+   <li><span class="when">Dept. of Legacy</span><div>Joint Coordinator · 40-member team, ₹3.5L+ raised from alumni and campus</div></li>
+   <li><span class="when">Preprint, 2026</span><div>Trial duration confounds jerk-based skill metrics in robot-assisted surgery</div></li>
+  </ul>
+ </div>
+</div></section>
+
+<!-- ================= CONTACT ================= -->
+<footer class="band" id="contact"><div class="wrap contact">
+ <div><h2>Let's talk</h2></div>
+ <div>
+  <p>Email: <a href="mailto:f20220993@pilani.bits-pilani.ac.in">f20220993@pilani.bits-pilani.ac.in</a></p>
+  <p>Phone: <a href="tel:+919109854761">+91 91098 54761</a></p>
+  <p><a href="https://linkedin.com/in/swarnim-jain-bitspilani">linkedin.com/in/swarnim-jain-bitspilani</a> · <a href="https://github.com/swarnim288">github.com/swarnim288</a></p>
+  <p class="small">© 2026 Swarnim Jain</p>
+ </div>
+</div></footer>
+
+<script>
+{
+const btns=document.querySelectorAll('#filters button'),items=document.querySelectorAll('#cases .case, #mini .case-mini');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ items.forEach(it=>{it.hidden=!(f==='all'||it.dataset.t.split(' ').includes(f));});});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeMiCi IQ case · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.inv{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.inv li{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.inv .top{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.inv .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.inv .src span{font-size:12.5px;padding:3px 8px;border-radius:6px;background:var(--steel2)}
+.inv .src span.miss{background:var(--redsoft)}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sel button{min-height:40px;padding:0 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.sel button[aria-pressed=true]{border-color:var(--red);background:var(--redsoft)}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">Marketplace</span><span class="tag">Market sizing</span><span class="tag">A/B testing</span></div>
+ <h1>LeMiCi IQ: investor–startup matching that shows its sources</h1>
+ <p class="sum">Founders waste weeks pitching investors who were never a fit. I owned the PRDs for an AI matching module on a Bengaluru business-intelligence platform: market sizing, a competitor benchmark, explainable ranking, and an 83-user A/B test that lifted task completion by about 25% before launch.</p>
+ <div class="meta"><div><span>Role</span>Product Management Intern</div><div><span>Company</span>LeMiCi IQ, Bengaluru (remote)</div><div><span>When</span>Nov–Dec 2025</div><div><span>Status</span>PRDs owned · tested pre-launch</div></div>
+ <div class="reads"><div class="read"><b>+25%</b><span>task completion after behaviour-led fixes</span></div><div class="read"><b>83 users</b><span>A/B test across 11 departments</span></div><div class="read"><b>1,518 rounds</b><span>India early-stage, 2025 (~3,170 active investors)</span></div></div>
+</div></header>
+
+<main class="band"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#did">What I did</a><a href="#prototype">Prototype</a><a href="#result">Result</a></nav>
+ <article class="prose">
+  <h2 id="problem">Problem</h2>
+  <p>India's early-stage market had 1,518 rounds and about 3,170 active investors in 2025 (Tracxn figures, as reported by TechCrunch). Finding the few who fit a startup's sector, stage and ticket size is slow. Generic investor lists rank by volume and never say why an investor fits.</p>
+  <h2 id="insight">Insight</h2>
+  <p class="insight">A match is only useful if the founder can trust why it was made. So every fact carries a source and a date, and every match cites them.</p>
+  <h2 id="did">What I did</h2>
+  <ul>
+   <li><b>Sized the market and the gap:</b> benchmarked 3 rival platforms (OpenVC, Startup India Investor Connect, LVX) to set where the module differentiates.</li>
+   <li><b>Owned the PRDs:</b> rule-based ranking first, because it's explainable and works with little data; LLM-written startup profiles drafted from pitch decks; and a cited reason behind every match.</li>
+   <li><b>Built the deal database</b> (firms, funds, partners, rounds) with a source and a date on every fact.</li>
+   <li><b>Evaluated before launch:</b> backtested matches on past rounds against random and most-active-investor picks.</li>
+   <li><b>A/B-tested two investor-discovery flows</b> with 83 users across 11 departments, then fixed what users actually struggled with.</li>
+  </ul>
+  <h2 id="prototype">Prototype: rank by fit, not by volume</h2>
+  <div class="demo">
+   <div class="bar"><h3>Pick a startup, then compare rankings</h3><div class="toggle" role="group" aria-label="Ranking"><button type="button" id="fit" aria-pressed="true">By fit</button><button type="button" id="vol" aria-pressed="false">Most active</button></div></div>
+   <div class="screen">
+    <div class="sel" role="group" aria-label="Sample startup" id="sel"></div>
+    <ul class="inv" id="list" aria-live="polite"></ul>
+   </div>
+   <p class="note">Fictional startups, investors and sources, made for this demo; nothing comes from LeMiCi. Red chips are the reasons an investor doesn't fit.</p>
+  </div>
+  <h2 id="result">Result</h2>
+  <div class="result"><p style="margin:0">Behaviour-led fixes from the 83-user A/B test lifted task completion by about 25% before launch. Going into launch, the module also had a specified data model, explainable ranking and a backtest against two baselines.</p></div>
+  <div class="next"><a href="../novartis/index.html">← Novartis NEST 2.0</a><a href="../angelone/index.html">Next: AngelOne →</a></div>
+ </article>
+</div></main>
+<script>
+{
+const S=[
+ {n:'Clinic SaaS · Seed · ₹3 Cr · Pune',sector:'health',stage:'seed',tk:3},
+ {n:'Fintech API · Series A · ₹25 Cr · Bengaluru',sector:'fintech',stage:'a',tk:25},
+ {n:'Agritech marketplace · Pre-seed · ₹1 Cr · Indore',sector:'agri',stage:'pre',tk:1}];
+const I=[
+ {n:'Harbor Seed Fund',deals:14,sec:['health','agri'],st:['pre','seed'],tk:[1,4],src:'fund site, Mar 2026'},
+ {n:'Kestrel Angels',deals:9,sec:['health','fintech'],st:['pre','seed'],tk:[0.5,3],src:'syndicate memo, Dec 2025'},
+ {n:'Northline Ventures',deals:41,sec:['fintech'],st:['seed','a'],tk:[5,30],src:'fund site, Apr 2026'},
+ {n:'Atlas Growth Partners',deals:57,sec:['fintech','health'],st:['b'],tk:[40,150],src:'fund site, May 2026'},
+ {n:'Greenfield Rural Fund',deals:6,sec:['agri'],st:['pre','seed'],tk:[0.5,2],src:'annual letter, Jan 2026'}];
+const SN={health:'healthtech',fintech:'fintech',agri:'agritech'},STN={pre:'pre-seed',seed:'seed',a:'Series A',b:'Series B+'};
+let cur=0,by='fit';
+function score(s,i){let f=0,why=[];
+ if(i.sec.includes(s.sector)){f+=40;why.push([`Backs ${SN[s.sector]} · ${i.src}`,1]);}else why.push([`No ${SN[s.sector]} deals on record`,0]);
+ if(i.st.includes(s.stage)){f+=35;why.push([`Invests at ${STN[s.stage]} · ${i.src}`,1]);}else why.push([`Invests at ${i.st.map(x=>STN[x]).join(', ')}`,0]);
+ if(s.tk>=i.tk[0]&&s.tk<=i.tk[1]){f+=25;why.push([`Cheque ₹${i.tk[0]}–${i.tk[1]} Cr fits · ${i.src}`,1]);}else why.push([`Cheque ₹${i.tk[0]}–${i.tk[1]} Cr`,0]);
+ return {f,why};}
+function draw(){const s=S[cur];
+ document.getElementById('sel').innerHTML=S.map((x,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${x.n}</button>`).join('');
+ const arr=I.map(i=>Object.assign({i},score(s,i))).sort((a,b)=>by==='fit'?b.f-a.f||b.i.deals-a.i.deals:b.i.deals-a.i.deals);
+ document.getElementById('list').innerHTML=arr.map((x,k)=>`<li><div class="top"><span>${k+1}. ${x.i.n}</span><span>${by==='fit'?`fit ${x.f}`:`${x.i.deals} deals`}</span></div><div class="src">${x.why.map(([w,ok])=>`<span class="${ok?'':'miss'}">${w}</span>`).join('')}</div></li>`).join('');
+ document.getElementById('fit').setAttribute('aria-pressed',String(by==='fit'));document.getElementById('vol').setAttribute('aria-pressed',String(by!=='fit'));}
+document.getElementById('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=Number(b.dataset.k);draw();}});
+document.getElementById('fit').addEventListener('click',()=>{by='fit';draw();});
+document.getElementById('vol').addEventListener('click',()=>{by='vol';draw();});
+draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novartis NEST 2.0 case · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.nvmx{display:grid;grid-template-columns:5.2em repeat(4,minmax(0,1fr));gap:4px;font-size:13px;max-width:560px}
+.nvmx .h{text-align:center;color:var(--soft);padding:2px 0}
+.nvmx .r{display:flex;align-items:center;color:var(--soft)}
+.nvmx .c{border-radius:6px;padding:12px 4px;text-align:center;font:700 15px "Inter Tight",Inter,system-ui,sans-serif;white-space:nowrap}
+.t1{background:var(--red);color:#fff}.t2{background:light-dark(#fdf0dc,#3f2e14)}.t3{background:var(--steel)}.t4{background:light-dark(#e2f3e9,#173326)}
+.nvkey{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12.5px}.nvkey span{padding:3px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">Data platform</span><span class="tag">Health</span><span class="tag">Explainable rules</span></div>
+ <h1>Novartis NEST 2.0: from 21,638 alerts to one explained decision per subject</h1>
+ <p class="sum">A clinical-trial governance engine built in a two-person team. It turns 9 fragmented data sources into a ranked, explained action queue: who needs attention within 24 hours, why, and who owns it. Grand Finalist, Top 5 of 33,000+, with an internship offer.</p>
+ <div class="meta"><div><span>Role</span>Co-builder, two-person team</div><div><span>Scale</span>57,997 subjects · 23 studies · 3,424 sites</div><div><span>When</span>Feb 2026</div><div><span>Status</span>Built · <a href="https://github.com/Pinned-Knight/NEST_2.0_NovaSolve">code on GitHub</a></div></div>
+ <div class="reads"><div class="read"><b>21,638 → 5,821</b><span>raw signals → subjects needing action in 24 hours</span></div><div class="read"><b>3,903</b><span>"perfect" subjects with a critical risk, caught</span></div><div class="read"><b>Top 5 / 33,000+</b><span>Grand Finalist · internship offer</span></div></div>
+</div></header>
+
+<section class="band steel" id="prototype"><div class="wrap">
+ <div class="proto">
+  <div class="shot"><img src="../../assets/img/novartis.jpg" alt="NEST 2.0 Command Center"></div>
+  <div class="txt"><span class="tag red" style="width:max-content">Working dashboard</span><h3>The NEST 2.0 dashboard, all 12 pages</h3>
+   <p>The team's Streamlit app rebuilt for the web on the repo's processed data: Command Center, study → site → subject drill-down, Signal Intelligence, the Intervention Priority Engine and the Issue Tracker.</p>
+   <p class="small">Start at a study's "View →", drill into a site, then open a subject and move the what-if slider.</p>
+   <div class="btns"><a class="btn red" href="../../novartis/index.html">Open the dashboard</a><a class="btn" href="https://github.com/Pinned-Knight/NEST_2.0_NovaSolve">GitHub</a></div></div>
+ </div>
+</div></section>
+
+<main class="band"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#built">What we built</a><a href="#matrix">The matrix</a><a href="#result">Result</a></nav>
+ <article class="prose">
+  <h2 id="problem">Problem</h2>
+  <p>Clinical trials scatter data across 9 independent systems: EDC, visit tracking, lab, SAE, CRF pages, inactivated forms, reconciliation (EDRR), MedDRA and WHODrug coding. Across 207 files and 991K rows, the existing tooling raised 21,638 signals. None of them said how severe the signal was, whether it was getting worse, or who should act. CTMs, CRAs and data managers triaged by hand.</p>
+  <h2 id="insight">Insight</h2>
+  <p class="insight">A dashboard that shows data doesn't drive a decision. Keep data quality and risk on separate axes, so a dangerous signal can never hide behind a good score.</p>
+  <h2 id="built">What we built</h2>
+  <ul>
+   <li><b>Medallion pipeline</b> (Bronze, Silver, Gold): 207 Excel files with inconsistent names and headers, harmonised into an 11-table star schema, so every score traces back to a row.</li>
+   <li><b>Data Quality Index:</b> 8 weighted components (queries 20%, signatures 20%, SAE 15%, plus pages, visits, lab, coding and EDRR), each penalty capped at a threshold. It is transparent and auditable.</li>
+   <li><b>Signal intelligence:</b> each signal is classified by age (Emerging, Persistent or Chronic) and by site-proportional severity, then turned into Act Now, Prepare or Monitor, with an owner, a timeline and an escalation path.</li>
+   <li><b>Intervention Priority Engine:</b> a 4×4 Data Readiness × Risk matrix with four tiers and SLAs of 24, 72 and 168 hours. A safety override sends SAE signals straight to Critical, and every subject gets 8 plain-language explanation fields.</li>
+   <li><b>Gemini 2.5 Flash</b> only where it helps: executive summaries, CRA briefings and plain-English questions. The decisions stay rule-based.</li>
+   <li><b>A 12-page Streamlit dashboard</b> with role views, auto-created issues with SLA timers, and a 4-click drill-down from portfolio to a single CRF record.</li>
+  </ul>
+  <h2 id="matrix">The matrix that makes it work</h2>
+  <p>All 57,997 subjects, placed by data readiness and risk. The top-right cell is the point of the design.</p>
+  <div class="nvmx" role="table" aria-label="Subjects per readiness and risk cell">
+   <span></span><span class="h">Low risk</span><span class="h">Medium</span><span class="h">High</span><span class="h">Critical</span>
+   <span class="r">Ready</span><span class="c t4">49,001</span><span class="c t3">30</span><span class="c t2">8</span><span class="c t1">3,903</span>
+   <span class="r">Stable</span><span class="c t3">2,445</span><span class="c t2">22</span><span class="c t1">24</span><span class="c t1">1,129</span>
+   <span class="r">At risk</span><span class="c t2">670</span><span class="c t1">54</span><span class="c t1">86</span><span class="c t1">492</span>
+   <span class="r">Blocked</span><span class="c t1">44</span><span class="c t1">11</span><span class="c t1">36</span><span class="c t1">42</span>
+  </div>
+  <div class="nvkey"><span class="t1">Immediate · 24h</span><span class="t2">Proactive · 72h</span><span class="t3">Watchlist · 168h</span><span class="t4">Routine</span></div>
+  <p class="small" style="margin-top:10px">From the NEST 2.0 run on Novartis's anonymized competition data.</p>
+  <h2 id="result">Result</h2>
+  <div class="result"><p style="margin:0">21,638 raw signals became a ranked queue: 5,821 subjects (10%) need action within 24 hours, and 49,001 (84.5%) can stay on routine monitoring. Resolving half of each Immediate subject's issues would lift DQI by 2.4 points on average. We were Grand Finalists, Top 5 of 33,000+, and recognition from Novartis business leaders led to a pre-placement interview and an internship offer.</p></div>
+  <div class="next"><a href="../axis-pos/index.html">← Axis Bank POS onboarding</a><a href="../lemici/index.html">Next: LeMiCi IQ →</a></div>
+ </article>
+</div></main>
+</body>
+</html>

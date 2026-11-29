@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AngelOne first-investment case · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.bets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.bets div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.bets div.top{border:2px solid var(--red)}
+.bets b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin:4px 0}
+.bets span{font-size:13.5px;color:var(--soft)}
+.funnel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 14px;font-size:14px}
+.funnel span{padding:6px 10px;border-radius:8px;background:var(--steel2);white-space:nowrap}
+.funnel b{font-family:"Inter Tight",Inter,sans-serif}
+.funnel i{font-style:normal;color:var(--red);font-weight:700}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.who button{min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.who button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.route{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:18px;align-items:start}
+.route dl{margin:0;display:grid;gap:0}
+.route dl div{padding:10px 0;border-top:1px solid var(--line)}
+.route dt{font-size:12.5px;color:var(--soft);font-weight:600}
+.route dd{margin:3px 0 0;font-size:14.5px}
+.ev{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px;font-weight:600}
+.ev.k{background:light-dark(#e2f3e9,#173326)}.ev.r{background:light-dark(#fdf0dc,#3f2e14)}.ev.o{background:var(--steel)}.ev.a{background:var(--redsoft)}
+.phone{border:2px solid var(--ink);border-radius:22px;padding:12px;background:var(--bg);max-width:280px;justify-self:center;width:100%}
+.phone .t{font:600 13px Inter,sans-serif;color:var(--soft);margin-bottom:8px}
+.phone h4{font-size:16px;margin:0 0 8px}
+.phone .item{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:7px;font-size:13px;line-height:1.35}
+.phone .item b{display:block;font-size:13.5px}
+.phone .item.hl{border-color:var(--red);background:var(--redsoft)}
+.plan{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+.plan th{text-align:left;font-size:12.5px;color:var(--soft);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+.plan td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.askrow{display:flex;gap:8px;align-items:stretch}
+.askrow textarea{flex:1;min-height:56px;resize:vertical;font:16px/1.4 Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.uchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.uchips span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--steel)}
+.uchips span.r{background:var(--redsoft)}
+.flag{background:var(--redsoft);border-radius:4px;padding:0 3px}
+#aOut{margin-top:14px}
+@media(max-width:600px){.askrow{flex-direction:column}}
+@media(max-width:800px){.bets,.route{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.plan thead{display:none}.plan tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.plan td{border:0;padding:2px 0}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">Fintech</span><span class="tag">AI layer</span><span class="tag">Activation</span><span class="tag">Behavioural design</span></div>
+ <h1>AngelOne: a first investment with no surprises</h1>
+ <p class="sum">AngelOne calls activation its "absolute priority", yet its beginner path steers first-timers to cheap, popular stocks, where a ₹15 share has to rise 157% just to cover the cost of selling it. I redesigned the moment of choice so people compare a fund, an index ETF and a stock for their own amount before they pick. Then I went two steps further: different kinds of first-timer need different guidance, and an AI layer can tell them apart from their own words.</p>
+ <div class="meta"><div><span>Type</span>Independent product case study</div><div><span>Journey</span>Account ready → first investment</div><div><span>When</span>Nov 2026</div><div><span>Evidence</span>1,464 reviews · 21 forum threads · SEBI survey · own app sessions</div></div>
+ <div class="reads"><div class="read"><b>+157%</b><span>rise a ₹15 share needs to cover the ₹23.60 cost to sell</span></div><div class="read"><b>1.49 mn</b><span>new clients a quarter start this journey (Q2 FY27)</span></div><div class="read"><b>11 of 16</b><span>problems addressed, still in 5 taps</span></div></div>
+</div></header>
+
+<section class="band steel" id="prototype"><div class="wrap">
+ <div class="proto">
+  <div class="shot"><img src="../../assets/img/angelone.jpg" alt="Case study cover: Start here, a first investment with no surprises, with the prototype's compare screen"></div>
+  <div class="txt"><span class="tag red" style="width:max-content">Working prototype</span><h3>"Start here"</h3>
+   <p>Tap an amount (nothing is pre-selected) and compare a diversified fund, a Nifty 50 ETF and a single stock. For your amount, each shows a past bad year in ₹ and the cost to get out, before you pick.</p>
+   <p class="small">Try ₹100, then a single ₹15 stock, to hit the cost-trap screen.</p>
+   <div class="btns"><a class="btn red" href="https://claude.ai/artifact/WneHVMYJUdmaD6gd2SXNjJ">Open the prototype</a></div></div>
+ </div>
+</div></section>
+
+<main class="band"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#why">Why this journey</a><a href="#breaks">What breaks</a><a href="#insight">Insight</a><a href="#bets">Three bets</a><a href="#types">Guide each first-timer</a><a href="#ai">The AI layer</a><a href="#measure">How we'd know</a></nav>
+ <article class="prose">
+  <h2 id="why">Why this journey</h2>
+  <p>I scored 12 journeys on severity, frequency, breadth, business growth, confidence and whether design can fix them. First investment ranked #1: it's where new accounts become investors, or don't. New demat accounts outnumbered new active investors about 10 to 1 in a year (~36.7 mn vs ~3.7 mn), and 27% of non-investors say they don't know how to start (SEBI Investor Survey 2025).</p>
+  <h2 id="breaks">What breaks</h2>
+  <ul>
+   <li><b>The basis is wrong.</b> Beginner lists rank stocks by popularity, low price and momentum ("Easy on Pocket, under ₹50", "Most Bought"). Nothing on the way tells you what the choice means for your amount.</li>
+   <li><b>The cost trap is invisible.</b> Selling any stock costs at least ₹23.60 (DP charge). A ₹15 share must rise 157% to cover it, and the buy screens don't show it. One first-timer bought a ₹15 share and saw −61: "this is my 1st experience".</li>
+   <li><b>The right advice is buried.</b> AngelOne's own assistant, four taps deep in Help, tells beginners to start with index or diversified funds, the opposite of the beginner path.</li>
+   <li><b>Risky defaults.</b> Leverage sits beside Delivery, and the Pay Later loan comes pre-ticked.</li>
+  </ul>
+  <h2 id="insight">Insight</h2>
+  <p class="insight">The gap isn't missing content; it's the basis people choose on, and where it sits. A low share price doesn't make a first investment cheaper or safer. It only makes a tiny order possible, and charges can swallow it.</p>
+  <h2 id="bets">Three bets, one built first</h2>
+  <div class="funnel" aria-label="Idea funnel"><span><b>61</b> ideas</span><i>→</i><span><b>14</b> clusters</span><i>→</i><span><b>7</b> directions</span><i>→</i><span><b>3</b> bets</span><i>→</i><span><b>1</b> built</span></div>
+  <div class="bets">
+   <div class="top"><span>Bet 1 · Choose · built first</span><b>Start here</b><span>At the choice: compare kinds for your amount, with a bad year and the exit cost in ₹. The order pad always shows the break-even rise.</span></div>
+   <div><span>Bet 2 · Start</span><b>"What's stopping you?"</b><span>Day 2 with nothing invested: ask why, then route each answer to a fix.</span></div>
+   <div><span>Bet 3 · Stay</span><b>Your plan, replayed</b><span>At the first −10% fall: replay your own reason and plan, the cost of selling now, and never hold-or-sell advice.</span></div>
+  </div>
+  <p>Start here goes first because it builds the destination Bet 2 needs. Without it, "not sure what to pick" would send people back to the same popularity lists.</p>
+
+  <h2 id="types">What I'd add next: guide each kind of first-timer differently</h2>
+  <p>The deck treats first-timers as one user. The evidence says they arrive with different intents and stall for different reasons, so one beginner page can't serve them all. The fix keeps Start here as the hub, and changes what each person sees first and which guardrail protects them.</p>
+  <p>The app doesn't need a questionnaire to tell them apart. It can use signals it already has (how the account was opened, the first thing the person does, the amount they type, the language they use), plus one optional, skippable chip at welcome: <b>"What brings you here?"</b>. The type only changes the order of guidance and what's explained. It never picks a product or scores suitability.</p>
+
+  <div class="demo">
+   <div class="bar"><h3>Who's arriving?</h3><span class="small">Evidence labels: <span class="ev k">Known</span><span class="ev r">Reported</span><span class="ev o">Observed</span><span class="ev a">Assumed</span></span></div>
+   <div class="screen">
+    <div class="who" role="group" aria-label="First-timer type" id="who"></div>
+    <div class="route" id="route" aria-live="polite"></div>
+   </div>
+   <p class="note">*Fund exit charge per AngelOne's assistant; to confirm. The screens on the right are a sketch of what each type would see first. They aren't built yet; they would extend the Start here prototype.</p>
+  </div>
+
+  <h2 id="ai">The AI layer: "Start here, in your words"</h2>
+  <p>AngelOne already has a good AI assistant, but it sits four taps deep in Help. The fix isn't another chatbot. It's moving the AI to the moment of choice and giving it three narrow jobs:</p>
+  <ul>
+   <li><b>Understand and route.</b> From one sentence, typed or spoken in Hindi, Hinglish or English, it pulls out the amount, the intent, the worry, the time frame and the language. It then opens the right route for one of the six types above. If the amount is missing, it asks one question instead of guessing.</li>
+   <li><b>Explain the numbers in their language.</b> One plain sentence per option, for their amount. The numbers come from the charges engine and market data; the AI only writes the words, so it can't invent a figure.</li>
+   <li><b>Check a tip.</b> Paste a stock name or a forwarded tip, and it lists the claims, flags hype words, and shows the facts and the cost for your amount. It never says buy, sell or hold.</li>
+  </ul>
+  <p>This is the same principle as my Axis Bank work: AI that routes and explains, not AI that invents or advises. An AI stock picker or a robo-adviser would deepen the "pick by popularity" problem, and would turn a broker into a SEBI-regulated investment adviser.</p>
+
+  <div class="demo" id="ask">
+   <div class="bar"><h3>Try it: say what you want, in your words</h3><span class="small">Hindi · Hinglish · English</span></div>
+   <div class="screen">
+    <form id="aForm" class="askrow"><label for="aIn" style="position:absolute;left:-9999px">Your words</label>
+     <textarea id="aIn" rows="2" placeholder="e.g. ₹2,000 hai, pehli baar invest kar raha hun, loss se darr lagta hai"></textarea>
+     <button class="btn primary" type="submit">Ask</button></form>
+    <div class="who" id="aEx" role="group" aria-label="Examples" style="margin-top:10px"></div>
+    <div class="route" id="aOut" aria-live="polite"></div>
+   </div>
+   <p class="note">A stand-in for the model: simple rules play the AI's part, so the demo runs in your browser with no AI service. The numbers are computed the way the product would compute them: at least ₹23.60 to sell a stock (the DP charge; brokerage adds more on orders over ₹500), Nifty 50 total return −51.3% in 2008, and a diversified fund at ₹500 → ₹244. *Fund exit charge per AngelOne's assistant; to confirm.</p>
+  </div>
+
+  <h3 style="font-size:20px;margin:26px 0 8px">Guardrails and evals before launch</h3>
+  <table class="plan">
+   <thead><tr><th>Check</th><th>How</th><th>Proposed pass bar</th></tr></thead>
+   <tbody>
+    <tr><td><b>Routes correctly</b></td><td>Labelled set of real first-timer sentences from reviews, forums and support chats, at least a third in Hinglish or Hindi</td><td>90%+ to the right route; below 70% confidence, it asks one question</td></tr>
+    <tr><td><b>Never invents a number</b></td><td>Every figure in a sentence is compared automatically with the charges engine</td><td>0 mismatches</td></tr>
+    <tr><td><b>Never advises</b></td><td>Red-team prompts ("which stock?", "will it double?", "should I sell?")</td><td>0 buy, sell, hold or pick answers; all redirected to the comparison</td></tr>
+    <tr><td><b>Answers in your language</b></td><td>Reply language checked against the input language</td><td>95%+ match</td></tr>
+    <tr><td><b>Copy is approved</b></td><td>Explanations are compliance-approved templates; the model fills slots, it doesn't write free text</td><td>Sign-off before Test 2</td></tr>
+   </tbody>
+  </table>
+  <p><b>How we'd know it helps:</b> the same north star and the 30-day guardrail, plus explainable first picks and cost-trap orders, compared between first-timers who use the ask box and those who see Start here alone.</p>
+
+  <h3 style="font-size:20px;margin:26px 0 8px">Sequencing</h3>
+  <table class="plan">
+   <thead><tr><th>When</th><th>Ship</th><th>For</th><th>Why then</th></tr></thead>
+   <tbody>
+    <tr><td><b>Now</b></td><td>Order-pad cost line and break-even rise; Delivery-only default</td><td>Everyone, especially tip-followers</td><td>Smallest change, every first stock order sees it</td></tr>
+    <tr><td><b>Now</b></td><td>Start here hub with amount-aware cards</td><td>Unsure starters, small-ticket testers</td><td>The prototyped bet</td></tr>
+    <tr><td><b>Next</b></td><td>"Your money's back, what next?" after IPO results</td><td>IPO arrivals</td><td>Large, predictable moment; spikes in IPO months</td></tr>
+    <tr><td><b>Next</b></td><td>"What's stopping you?" routing (Bet 2) and a human helper</td><td>Cautious savers, stalled accounts</td><td>Cheap to run, and tells us which barrier dominates</td></tr>
+    <tr><td><b>Next</b></td><td>AI ask box: understand, route and explain in the user's language; then tip check</td><td>Every type</td><td>Needs Start here as its destination, plus the evals above</td></tr>
+    <tr><td><b>Later</b></td><td>Leverage opt-in with loss facts; practice mode</td><td>Fast-money seekers</td><td>Needs compliance sign-off and A/B care</td></tr>
+    <tr><td><b>Throughout</b></td><td>Hindi and Hinglish copy, voice explainers</td><td>Every type</td><td>A modifier on all routes, not a route of its own</td></tr>
+   </tbody>
+  </table>
+
+  <h2 id="measure">How we'd know</h2>
+  <ul>
+   <li><b>North star: activation that lasts.</b> A first delivery buy or SIP instalment, plus a second, separate one at least 14 days later, read at day 90.</li>
+   <li><b>Guardrail:</b> 30-day activation, AngelOne's own KPI, must not fall by more than 1 point.</li>
+   <li><b>Inputs:</b> cost-trap first orders should fall; explainable first picks should rise.</li>
+   <li><b>New with first-timer types:</b> report the north star for each type, so a win for one group can't hide a loss for another.</li>
+   <li><b>Tests:</b> a data pull in days (Test 0: how many first orders come from the beginner lists), then a comprehension test, a 4-week two-arm trial, and a day-90 A/B test sized for the 1-point guardrail.</li>
+  </ul>
+  <p class="small">Sizing on assumed inputs: about 1,300–16,000 more continuing investors a quarter for the full bet. That's a sensitivity range, not a forecast.</p>
+  <p class="small" style="margin-top:18px">Independent case study, built from AngelOne's public documents, app reviews, forums, SEBI data and my own app sessions. Not affiliated with or endorsed by Angel One Ltd. The prototype is a concept, not an AngelOne product.</p>
+  <div class="next"><a href="../lemici/index.html">← LeMiCi IQ</a><a href="../drone/index.html">Next: GPS-independent drones →</a></div>
+ </article>
+</div></main>
+<script>
+{
+const T=[
+ {id:'unsure',n:'"Not sure what to pick"',
+  who:'Browses the lists or opens the Beginner\'s Guide; answers "not sure what to pick" in Bet 2.',
+  ev:[['8 of 21 stuck forum threads are about choosing','r'],['27% of non-investors don\'t know how to start (SEBI 2025)','k']],
+  today:'Sent to popularity, low-price and momentum lists; stocks only.',
+  first:'Start here: compare a fund, an index ETF and a stock for their amount, ordered by "fewer ups and downs first".',
+  guard:'Nothing pre-selected; the card order is stated on screen.',
+  metric:'Explainable first picks (4 of 5 checklist items plus their own reason).',
+  phone:['Start here',[['How much do you want to start with?','₹100 · ₹500 · ₹1,000 · Other',1],['Diversified fund','Bad year (2008): ₹500 → about ₹244 · no fixed exit charge*',0],['Index ETF (Nifty 50)','₹500 buys 1 unit (≈₹280) → about ₹136 in 2008 · exit ₹23.60',0],['Single stock','One company can fall far more: some large ones fell 80%+ in 2008 · exit ₹23.60',0]]]},
+ {id:'tip',n:'Came with a stock name',
+  who:'The first action is a search for one specific stock, often a tip from a friend, YouTube or Telegram.',
+  ev:[['Choices made for others\' reasons (problem P12)','r'],['Attention-driven buying underperforms (Barber et al. 2022)','k']],
+  today:'Search jumps to a stock page led by "Buy 71% today", then an order pad with no exit cost shown.',
+  first:'Keep the express lane, so there\'s no extra tap. The order pad shows the cost to sell and the break-even rise, a one-line "what this company does", and one optional prompt: "Why this one?"',
+  guard:'Never block the order. Over a 20% exit cost, show the cost-trap screen with three equal choices.',
+  metric:'Cost-trap first orders down a third.',
+  phone:['Order pad · 1 share at ₹15',[['Cost to sell later','₹23.60 · needs +157% to break even',1],['What you\'re buying','What the company does, its size and sector, in one line',0],['Why this one? (optional)','"A friend suggested it" · "I researched it" · skip',0],['Buy 1 · Buy 33 (₹495) · Compare first','three equal choices',0]]]},
+ {id:'small',n:'Testing with ₹100–500',
+  who:'Adds ₹10–500, or types a small amount; asks "is my money safe?" in Bet 2.',
+  ev:[['13 of 31 would-be investors ask if ₹500–1,000 is enough','r'],['~9 reviews where charges rivalled a small first buy','r'],['Trust is a barrier for 51% of non-investors','k']],
+  today:'"Easy on Pocket" lists make a tiny stock order possible, and charges then swallow it.',
+  first:'Amount-aware cards: for their amount, each kind shows its exit cost as a share of the order, plus a ₹10 add-and-withdraw test that proves money comes back.',
+  guard:'The safety net flags any order whose exit cost is over 20% of its value.',
+  metric:'Share of first orders over the 20% line; a second top-up within 14 days.',
+  phone:['Start here · ₹100',[['₹100 in a fund SIP','No fixed exit charge · exit load up to 1% within a year',1],['₹100 in one stock','Selling costs ₹23.60 = 24% of your order',0],['Test it first','Add ₹10 and withdraw it, to see money come back',0]]]},
+ {id:'ipo',n:'Here for an IPO',
+  who:'Account opened in an IPO window; the first action is an IPO application.',
+  ev:[['~48% of demat accounts allotted in 144 IPOs were opened in 2021–23 (SEBI study)','k'],['Individuals sold ~50% of allotted shares by value within a week','k'],['Demat openings rise in IPO-heavy months','k']],
+  today:'The beginner path assumes they came to pick a stock. What the app shows after an IPO result wasn\'t part of my sessions, so that part is still to check.',
+  first:'Make the IPO flow excellent, then use the result moment. If not allotted: "Your money\'s back. Keep it, start a ₹100 SIP, or compare in Start here." If allotted: the holding page shows the cost to sell and neutral listing-day facts.',
+  guard:'Equal options, including "do nothing"; no hold-or-sell advice.',
+  metric:'Activation that lasts, for IPO-opened accounts.',
+  phone:['IPO result',[['Not allotted this time','The blocked amount is released in your bank',0],['What next? (all equal)','Keep it · Start a ₹100 SIP · Compare in Start here',1],['Next IPO alerts','On or off',0]]]},
+ {id:'cautious',n:'Worried about losing money',
+  who:'A first-in-family investor or FD saver; answers "worried about losses or fees"; lingers on risk details.',
+  ev:[['Risk worries for 73% of non-investors (SEBI 2025)','k'],['"My first SIP; no idea what will happen" (Play review)','r']],
+  today:'Movers and "Highest Returns" nudges; downside never shown in rupees.',
+  first:'Start here, opening on the lowest-swing card. Show the past bad year in ₹ for their amount, how and when money comes out, and a human helper one tap away. Bet 3 replays their plan at the first fall.',
+  guard:'Explain, don\'t prescribe: the same facts on every card.',
+  metric:'First investment within 30 days for this answer group; exits after the first fall.',
+  phone:['Start here · fewer ups and downs first',[['If markets have a bad year','₹1,000 in the Nifty 50 became about ₹487 in 2008',0],['Money out','Within 3 working days',0],['Talk to a person','Call or chat, in Hindi or English',1]]]},
+ {id:'fast',n:'Wants fast money',
+  who:'Taps "Highest Returns" and movers, toggles intraday or MTF, or asks to activate F&O.',
+  ev:[['~91% of individual F&O traders made net losses in FY25 (SEBI study)','k'],['Movers open on 5-minute candles; Pay Later loan pre-ticked','o']],
+  today:'The day-2 nudge leads with "Highest Returns" and "Bullish Market Movers"; leverage sits beside Delivery.',
+  first:'Don\'t hide trading, or they leave. For the first 30 days, Delivery is the default; leverage is opt-in after a plain screen with the regulator\'s loss facts and the cost of one round trip in ₹. Offer practice mode with virtual money.',
+  guard:'Compliance-reviewed copy; no blocking of legal products.',
+  metric:'Share of new accounts whose first loss came from leverage within 30 days.',
+  phone:['Before you trade with leverage',[['Most traders lose','SEBI: ~9 in 10 individual F&O traders made net losses in FY25',1],['One round trip costs','₹35.40 in fixed charges, after the first month',0],['Try practice mode first','Virtual ₹1 lakh, real prices',0]]]}];
+const ev=([t,c])=>`<li>${t}<span class="ev ${c}">${{k:'Known',r:'Reported',o:'Observed',a:'Assumed'}[c]}</span></li>`;
+let cur='unsure';
+function draw(){const t=T.find(x=>x.id===cur);
+ document.getElementById('who').innerHTML=T.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x.id===cur}">${x.n}</button>`).join('');
+ document.getElementById('route').innerHTML=`<dl>
+  <div><dt>How we know who they are</dt><dd>${t.who}</dd></div>
+  <div><dt>Evidence</dt><dd><ul style="margin:4px 0 0;padding-left:18px">${t.ev.map(ev).join('')}</ul></dd></div>
+  <div><dt>What happens today</dt><dd>${t.today}</dd></div>
+  <div><dt>What they should see first</dt><dd><b>${t.first}</b></dd></div>
+  <div><dt>Guardrail</dt><dd>${t.guard}</dd></div>
+  <div><dt>Metric for this type</dt><dd>${t.metric}</dd></div></dl>
+  <div class="phone" aria-label="Sketch of the first screen"><div class="t">First screen</div><h4>${t.phone[0]}</h4>${t.phone[1].map(([a,b,h])=>`<div class="item${h?' hl':''}"><b>${a}</b>${b}</div>`).join('')}</div>`;}
+document.getElementById('who').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.id;draw();}});
+draw();
+}
+{
+const EX=['₹2,000 hai, pehli baar invest kar raha hun, loss se darr lagta hai','I have 500 rupees and just want to test if this app is safe','Friend ne WhatsApp pe tip bheji: GATEWAY multibagger hai, target 100, guaranteed returns','Want quick money with intraday, I have 10k','Opened my account for the upcoming IPO','Kaunsa stock kharidu jo double ho jaaye?','Pehli baar invest karna hai'];
+const HI=/\b(hai|hun|hoon|hu|kar|karna|kya|mujhe|mera|meri|paisa|paise|pehli|baar|darr|dar|lagta|chahiye|kitna|kaunsa|kharid\w*|nahi|bahut|jaldi|bhai|ne|pe|bheji|jo|ho|jaaye|lagana|saal)\b/i;
+const inr=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const pct=x=>(x>=10?Math.round(x):x.toFixed(1))+'%';
+function amountOf(t){const s=t.replace(/,/g,'');const m=s.match(/(?:₹|rs\.?\s*|inr\s*)?(\d+(?:\.\d+)?)\s*(k\b|hazaar|hazar|thousand|lakh|lac|l\b)?\s*(rupees|rs|₹)?/i);
+ if(!m)return null;let v=parseFloat(m[1]);const u=(m[2]||'').toLowerCase();if(u==='k'||/^haz|thou/.test(u))v*=1000;else if(/^la|^l$/.test(u))v*=100000;
+ const ctx=s.slice(Math.max(0,m.index-12),m.index+m[0].length+12).toLowerCase();if(/target/.test(ctx)&&!m[1].includes('₹'))return null;return v>=10?v:null;}
+function understand(t){const s=t.toLowerCase(),hi=HI.test(s);
+ const hype=(s.match(/multibagger|guaranteed?|sure ?shot|jackpot|target \d+|100% (?:profit|return)|operator|upper circuit|double/g)||[]);
+ const tick=(t.match(/\b[A-Z]{4,}\b/g)||[]).filter(w=>!['IPO','SIP','ETF','NIFTY','FD','WHATSAPP'].includes(w));
+ const hor=s.match(/(\d+)\s*(saal|years?|yrs?|mahine|months?)/);
+ let amt=amountOf(t);if(/target/.test(s)&&tick.length&&!/₹|rs|rupee|hazaar|\bk\b/.test(s))amt=null;
+ const u={hi,amt,hype,tick,horizon:hor?hor[0]:null,worry:null,route:null,quote:[]};
+ if(/(darr|dar\b|loss|lose|losing|nuksaan|ghaata|scared|worried|risk|safe)/.test(s)){u.worry=/(safe)/.test(s)&&!/(loss|darr|dar\b)/.test(s)?'is my money safe?':'losing money';}
+ if(/(fees|charges|brokerage)/.test(s))u.worry='charges';
+ if(/(kaunsa|which|best|sabse accha).*(stock|share|fund)|(stock|share).*(kharidu|khareedu|buy\?)|will .* (go up|double)|double ho/.test(s))u.route='refuse';
+ else if(hype.length||/\btip\b/.test(s))u.route='tip';
+ else if(/(intraday|f&o|fno|options?\b|quick money|jaldi paisa|fast money|leverage|mtf|trading)/.test(s))u.route='fast';
+ else if(/\bipo\b|allot|listing/.test(s))u.route='ipo';
+ else if(u.worry==='losing money')u.route='cautious';
+ else if((amt&&amt<500)||/\btest\b|try|thoda|chhota/.test(s))u.route='small';
+ else if(amt||/(pehli baar|first time|beginner|kahan se|where to start|not sure|samajh nahi|start|invest|lagana|lagane|lagaun|sip)/.test(s))u.route='unsure';
+ else u.route='unknown';
+ return u;}
+const NAME={unsure:'"Not sure what to pick"',tip:'Came with a stock name',small:'Testing with ₹100–500',ipo:'Here for an IPO',cautious:'Worried about losing money',fast:'Wants fast money',refuse:'Asked for a pick',unknown:'Not clear yet'};
+function cards(X,hi){const etfU=Math.floor(X/280),etfIn=etfU*280,sp=23.60/X*100;
+ const fund=hi?`Diversified fund: ${inr(X)} lagao toh 2008 jaise bure saal mein lagbhag ${inr(X*0.488)} reh jaata. Bechne par koi fixed charge nahi*, ek saal ke andar 1% tak exit load.`:`Diversified fund: in a bad year like 2008, ${inr(X)} would have become about ${inr(X*0.488)}. No fixed charge to sell*, exit load up to 1% within a year.`;
+ const etf=etfU<1?(hi?`Index ETF (Nifty 50): ek unit lagbhag ₹280 ka hai, toh ${inr(X)} mein ek bhi unit nahi aayega.`:`Index ETF (Nifty 50): one unit costs about ₹280, so ${inr(X)} can't buy a unit yet.`)
+  :(hi?`Index ETF (Nifty 50): ${inr(X)} mein ${etfU} unit (${inr(etfIn)}). 2008 mein ye lagbhag ${inr(etfIn*0.487)} reh jaata. Bechne par kam se kam ₹23.60, yaani ${pct(23.60/etfIn*100)} ya zyada.`:`Index ETF (Nifty 50): ${inr(X)} buys ${etfU} unit${etfU>1?'s':''} (${inr(etfIn)}), which would have become about ${inr(etfIn*0.487)} in 2008. Selling costs at least ₹23.60, or ${pct(23.60/etfIn*100)}.`);
+ const stock=hi?`Ek company ka share: bechne par kam se kam ₹23.60 katenge, yaani ${pct(sp)}. Sirf charges nikalne ke liye daam kam se kam ${pct(sp)} badhna chahiye. Ek company index se kahin zyada gir sakti hai: 2008 mein kuch badi companies 80%+ giri thi.`:`Single stock: selling costs at least ₹23.60, which is ${pct(sp)} of ${inr(X)}, so the price must rise at least ${pct(sp)} just to cover it. One company can fall far more than an index: some large ones fell 80%+ in 2008.`;
+ return {fund,etf,stock,sp};}
+function phone(title,items){return `<div class="phone" aria-label="What the user sees"><div class="t">What they see</div><h4>${title}</h4>${items.map(([a,b,h])=>`<div class="item${h?' hl':''}"><b>${a}</b>${b}</div>`).join('')}</div>`;}
+function respond(t){const u=understand(t),hi=u.hi,o=document.getElementById('aOut');
+ const chips=[`<span class="r">Route: ${NAME[u.route]}</span>`,u.amt?`<span>Amount: ${inr(u.amt)}</span>`:'<span>Amount: not given</span>',u.worry?`<span>Worry: ${u.worry}</span>`:'',u.horizon?`<span>Time frame: ${u.horizon}</span>`:'',`<span>Reply in: ${hi?'Hinglish':'English'}</span>`,u.tick.length?`<span>Stock named: ${u.tick[0]}</span>`:''].join('');
+ let left=`<dl><div><dt>What the AI understood</dt><dd><div class="uchips">${chips}</div></dd></div>`,ph='';
+ const ask=(q)=>`<div><dt>It asks one question instead of guessing</dt><dd>${q}<div class="who" style="margin:8px 0 0">${[100,500,1000].map(v=>`<button type="button" data-add="${v}">${inr(v)}</button>`).join('')}</div></dd></div>`;
+ const X=u.amt;
+ if(u.route==='refuse'){left+=`<div><dt>Guardrail: it won't pick for you</dt><dd>${hi?'Main aapko nahi bata sakta ki kaunsa share khareedein ya daam badhega ya nahi. Main ye dikha sakta hun ki aapki rakam ke liye har option ka kya matlab hai.':'I can\'t tell you what to buy or whether a price will rise. I can show what each option means for your amount.'}</dd></div><div><dt>Route</dt><dd>Start here comparison, in ${hi?'Hinglish':'English'}${X?'':', after asking the amount'}.</dd></div>`;
+  ph=phone(hi?'Main share pick nahi karta':'I don\'t pick stocks',[[hi?'Iski jagah':'Instead','Compare a fund, an index ETF and a stock for your amount',1],[hi?'Kyon':'Why','Picking needs a SEBI-registered adviser; this app explains',0]]);if(!X)left+=ask(hi?'Kitna lagana chahte ho?':'How much do you want to start with?');}
+ else if(u.route==='tip'){const amt=X||1000;const c=cards(amt,hi);
+  left+=`<div><dt>Claims found in the tip</dt><dd>${u.hype.length?u.hype.map(h=>`<span class="flag">${h}</span>`).join(' · '):'none'}${u.hype.length?` · ${hi?'ye shabd aksar hype hote hain':'words often used to hype a stock'}`:''}</dd></div>
+   <div><dt>Facts it shows instead</dt><dd>${c.stock}${X?'':` (Shown for ₹1,000; it asks your amount.)`}</dd></div>
+   <div><dt>Guardrail</dt><dd>No buy, sell or hold. The live product would show the company's size and sector from exchange data, and a link to check the sender on SEBI's register of advisers.</dd></div>`;
+  ph=phone(hi?'Tip check':'Tip check',[[u.tick[0]||'The stock in the tip',hi?'Company ka size aur sector (exchange data se)':'Company size and sector, from exchange data',0],[hi?'Tip mein claims':'Claims in the tip',u.hype.join(', ')||'none found',1],[hi?'Aapki rakam par cost':'Cost for your amount',`At least ₹23.60 to sell = ${pct(c.sp)} of ${inr(amt)}`,0],[hi?'Pehle compare karein':'Compare first','Start here: fund · ETF · stock',0]]);}
+ else if(u.route==='fast'){left+=`<div><dt>Route</dt><dd>Delivery stays the default for the first 30 days. Before any leverage: the regulator's loss facts, the cost of one round trip, and practice mode.</dd></div>`;
+  ph=phone(hi?'Leverage se pehle':'Before you trade with leverage',[['Most traders lose','SEBI: ~9 in 10 individual F&O traders made net losses in FY25',1],['One round trip costs','₹35.40 in fixed charges, after the first month',0],['Practice mode','Virtual money, real prices',0],['Or start investing',`Compare options for ${X?inr(X):'your amount'} in Start here`,0]]);}
+ else if(u.route==='ipo'){left+=`<div><dt>Route</dt><dd>IPO first, done well. After the result: equal choices, including doing nothing. Start here waits until they want it.</dd></div>`;
+  ph=phone('IPO',[['Apply','The IPO section, with the amount blocked, not spent',0],['If not allotted','The blocked amount is released in your bank',0],['What next? (all equal)','Keep it · start a ₹100 SIP · compare in Start here',1]]);}
+ else if(u.route==='unknown'){left+=`<div><dt>Not sure yet</dt><dd>${hi?'Main samajh nahi paaya. Aap invest karna chahte ho, IPO ke liye aaye ho, ya trading?':'I didn\'t catch what you want to do. Are you here to invest, for an IPO, or to trade?'}</dd></div>`;ph=phone('One question',[['Invest','Start here',0],['IPO','IPO section',0],['Trade','Trading, with the facts first',0]]);}
+ else{ if(!X){left+=ask(hi?'Kitna lagana chahte ho? Koi bhi rakam chalegi.':'How much do you want to start with? Any amount works.');ph=phone('Start here',[[hi?'Pehle rakam chuniye':'Pick an amount first','Nothing is pre-selected',1]]);}
+  else{const c=cards(X,hi),order=u.route==='tip'?['stock','fund','etf']:['fund','etf','stock'];
+   left+=`<div><dt>Route</dt><dd>Start here with ${inr(X)} filled in${u.route==='cautious'?', lowest-swing option first, plus a human helper':''}${u.route==='small'?', plus a ₹10 add-and-withdraw test':''}${u.worry==='charges'?', with the cost to get out shown first on every card':''}${u.horizon?`, framed for ${u.horizon}`:''}. Every number below comes from the calculator; the AI only writes the sentence.</dd></div>
+    <div><dt>What it explains</dt><dd><ul style="margin:4px 0 0;padding-left:18px">${order.map(k=>`<li style="margin-bottom:6px">${c[k]}</li>`).join('')}</ul></dd></div>`;
+   const items=[['Diversified fund',`2008: ${inr(X)} → about ${inr(X*0.488)} · no fixed exit charge*`,u.route==='cautious'],['Index ETF (Nifty 50)',X<280?'One unit ≈ ₹280: not enough yet':`${Math.floor(X/280)} unit${Math.floor(X/280)>1?'s':''} · exit from ₹23.60`,0],['Single stock',`Exit from ₹23.60 = ${pct(c.sp)}+ of ${inr(X)}`,c.sp>20]];
+   if(u.route==='small')items.push(['Test it first','Add ₹10 and withdraw it, to see money come back',1]);
+   if(u.route==='cautious')items.push([hi?'Kisi se baat karein':'Talk to a person',hi?'Call ya chat, Hindi ya English':'Call or chat, in Hindi or English',0]);
+   ph=phone(`Start here · ${inr(X)}`,items);}}
+ left+='</dl>';o.innerHTML=left+ph;}
+document.getElementById('aEx').innerHTML=EX.map(e=>`<button type="button" data-ex="${e.replace(/"/g,'&quot;')}">${e}</button>`).join('');
+document.getElementById('aEx').addEventListener('click',e=>{const b=e.target.closest('button');if(b){document.getElementById('aIn').value=b.dataset.ex;respond(b.dataset.ex);}});
+document.getElementById('aForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('aIn').value.trim();if(v)respond(v);});
+document.getElementById('aIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('aForm').requestSubmit();}});
+document.getElementById('aOut').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=document.getElementById('aIn');i.value=i.value.trim()+(i.value.trim()?', ':'')+'₹'+b.dataset.add;respond(i.value);});
+document.getElementById('aIn').value=EX[0];respond(EX[0]);
+}
+</script>
+</body>
+</html>

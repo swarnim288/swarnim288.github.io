@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis Bank POS onboarding case · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* Journey picture: three lanes across six steps. Merchant / AI layer / bank. */
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}
+.jhead h2{font-size:clamp(24px,2.8vw,30px)}
+.jhead p{margin:0;color:var(--soft);font-size:15px;max-width:40em}
+.lanes{display:grid;grid-template-columns:7.5em repeat(6,minmax(0,1fr));grid-template-rows:auto auto auto auto auto;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.lab{grid-column:1;display:flex;align-items:center;font:600 13.5px "Inter Tight",Inter,sans-serif;color:var(--soft);padding-right:6px}
+.lab.r2{grid-row:2}.lab.r3{grid-row:3/5}.lab.r5{grid-row:5}
+.lab.r3{color:var(--red)}
+.stage{display:grid;grid-row:1/6;grid-template-rows:subgrid}
+.stage h4{grid-row:1;font-size:14.5px;padding:4px 2px 6px;border-bottom:2px solid var(--ink)}
+.stage h4 span{display:block;font:500 12.5px Inter,sans-serif;color:var(--soft)}
+.stage p{margin:0;max-width:none;font-size:13.5px;line-height:1.4;padding:9px 10px;border-radius:8px}
+.stage .m{grid-row:2;background:var(--steel2)}
+.stage .a{grid-row:4;background:var(--redsoft)}
+.stage .a.none{background:transparent;border:1px dashed var(--line);color:var(--soft)}
+.stage .b{grid-row:5;background:var(--steel)}
+.copilot{grid-column:2/-1;grid-row:3;background:var(--red);color:#fff;border-radius:8px;padding:9px 12px;font:600 14px Inter,sans-serif;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.copilot span{font-weight:400;opacity:.92}
+.jnote{font-size:13.5px;color:var(--soft);margin:12px 0 0}
+/* Four design parts */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.parts div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.parts b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-bottom:4px}
+.parts span{font-size:14.5px;color:var(--soft)}
+/* Sample conversations */
+.chat{display:grid;gap:12px;margin:6px 0 10px}
+.ex{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.ex .step{font-size:12.5px;color:var(--soft)}
+.bub{max-width:34em;padding:10px 14px;border-radius:12px;font-size:15px}
+.bub i{display:block;font-style:normal;font-size:13.5px;color:var(--soft);margin-top:2px}
+.bub.me{background:var(--steel2);justify-self:start;border-bottom-left-radius:4px}
+.bub.ai{background:var(--redsoft);justify-self:end;border-bottom-right-radius:4px}
+.bub.ai b{font-size:12.5px;display:block;margin-bottom:2px}
+/* Voice pipeline */
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr) 1.1em) minmax(0,1fr);gap:6px;align-items:stretch;margin:8px 0 14px}
+.path span{padding:10px 10px;border-radius:8px;background:var(--steel2);font-size:13.5px;line-height:1.35}
+.path span b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:15px}
+.path span.hl{background:var(--redsoft)}
+.path i{font-style:normal;color:var(--red);font-weight:700;align-self:center;text-align:center}
+/* What the AI sees */
+.sees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.sees div{border-radius:12px;padding:14px 16px}
+.sees .yes{background:var(--steel2)}
+.sees .no{background:var(--redsoft)}
+.sees b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:16px;margin-bottom:6px}
+.sees ul{margin:0;padding-left:18px;font-size:14.5px}
+.sees li{margin-bottom:4px}
+/* Deployment options and objections */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 14px}
+.opts div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.opts b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:15.5px;margin-bottom:4px}
+.opts span{font-size:14px;color:var(--soft)}
+.tbl{overflow-x:auto;margin:6px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+th{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;border-top:0;color:var(--soft);font-size:13.5px}
+td:first-child{font-weight:600;width:38%}
+@media(max-width:900px){
+ .lanes{display:block;padding:12px}
+ .lab{display:none}
+ .copilot{margin-bottom:10px}
+ .stage{display:grid;grid-template-rows:none;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+ .stage>*{grid-row:auto!important}
+ .stage h4{border-bottom:0;padding:0 2px}
+ .stage h4 span{display:inline;margin-left:6px}
+ .stage p::before{font-weight:600;margin-right:6px}
+ .stage .m::before{content:"You:"}
+ .stage .a::before{content:"AI:";color:var(--red)}
+ .stage .b::before{content:"Bank:"}
+ .stage .a.none{display:none}
+ .opts{grid-template-columns:minmax(0,1fr)}
+ .path{grid-template-columns:minmax(0,1fr);gap:2px}
+ .path i{transform:rotate(90deg);line-height:1.2}
+}
+@media(max-width:600px){
+ .parts,.sees{grid-template-columns:minmax(0,1fr)}
+ table{font-size:13.5px}
+ thead{display:none}
+ tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}
+ td{border:0;padding:3px 0;width:auto!important}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">Voice AI</span><span class="tag">Fintech</span><span class="tag">Onboarding</span></div>
+ <h1>Axis Bank POS onboarding: helping small merchants sign up in their own language</h1>
+ <p class="sum">Small merchants stall in self-serve POS signup because the forms assume English banking terms and paperwork, not because they're ineligible. I designed an AI help layer for the existing journey: a Sarvam AI voice and text copilot, OCR auto-fill and consented auto-fetch. Every decision stays with the bank. The design cuts the fields a merchant types from 12 to 7, and it was proposed for production.</p>
+ <div class="meta"><div><span>Role</span>GenAI Product Intern</div><div><span>Team</span>Business Solutions Group, Mumbai</div><div><span>When</span>May–Jul 2026</div><div><span>Status</span>Design proposed for production</div></div>
+ <div class="reads"><div class="read"><b>12 → 7</b><span>fields a merchant types, by design</span></div><div class="read"><b>0</b><span>PAN, Aadhaar or account numbers sent to the AI</span></div><div class="read"><b>Voice + text</b><span>help in the merchant's language at every step</span></div></div>
+</div></header>
+
+<section class="band steel" id="journey"><div class="wrap">
+ <div class="jhead"><h2>The AI helps at every step. The bank still decides every step.</h2><p>The six steps of the existing self-serve journey, with what the merchant does, what the AI layer adds, and what stays with the bank's systems.</p></div>
+ <div class="lanes" role="table" aria-label="Onboarding journey: what the merchant does, what the AI adds, what the bank decides">
+  <span class="lab r2">Merchant does</span><span class="lab r3">AI layer adds</span><span class="lab r5">Bank decides</span>
+  <div class="copilot">Sarvam AI copilot <span>ask anything, by voice or text, in your language, at any step</span></div>
+  <div class="stage" style="grid-column:2"><h4>Register<span>Step 1</span></h4><p class="m">Enters mobile number and PAN or Customer ID</p><p class="a none">No change</p><p class="b">Starts identity check</p></div>
+  <div class="stage" style="grid-column:3"><h4>Consent<span>Step 2</span></h4><p class="m">Allows bank and GST data to be fetched</p><p class="a">Explains what each consent means</p><p class="b">Records consent, fetches bank and GSTIN data</p></div>
+  <div class="stage" style="grid-column:4"><h4>Business details<span>Step 3</span></h4><p class="m">Checks pre-filled details</p><p class="a">Predicts business category; explains each field</p><p class="b">Validates every field with its own rules</p></div>
+  <div class="stage" style="grid-column:5"><h4>Documents<span>Step 4</span></h4><p class="m">Photographs PAN, GST and address proof</p><p class="a">Checks image quality, reads fields, fills the form</p><p class="b">Stores documents, runs KYC checks</p></div>
+  <div class="stage" style="grid-column:6"><h4>Agreement<span>Step 5</span></h4><p class="m">Reviews fields and signs</p><p class="a">Answers fee and settlement questions from the approved agreement</p><p class="b">Issues the bank-approved agreement</p></div>
+  <div class="stage" style="grid-column:7"><h4>Verify and install<span>Step 6</span></h4><p class="m">Joins the video call, waits for the terminal</p><p class="a">Explains what's pending and why</p><p class="b">Video KYC, approval, POS installation</p></div>
+ </div>
+ <p class="jnote">Journey simplified from the public description of Axis Bank's Sarathi self-serve POS onboarding.</p>
+</div></section>
+
+<main class="band"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#design">What I designed</a><a href="#hears">What the merchant hears</a><a href="#hood">Under the hood</a><a href="#measure">Measuring it</a><a href="#beyond">Beyond Axis</a><a href="#status">Status</a></nav>
+ <article class="prose">
+  <h2 id="problem">Problem</h2>
+  <p>Axis Bank's Sarathi platform already makes POS onboarding paperless: real-time database checks, live video verification and no field visit. But a merchant can be fully eligible and still stall halfway. They don't know where to find their GSTIN. They don't see why they must type an address that's already on their document. A field fails and the error doesn't say why. The merchant agreement is long and in English.</p>
+  <p>None of these is a KYC problem. They're help problems, in the merchant's own language.</p>
+  <h2 id="insight">Insight</h2>
+  <p class="insight">Don't rebuild the onboarding platform. Add a layer that explains each step in the merchant's language, and leave every decision with the bank.</p>
+  <h2 id="design">What I designed</h2>
+  <p>A second project in my Axis Bank internship, alongside the <a href="../axis/index.html">internet banking workspace</a>. It has four parts:</p>
+  <div class="parts">
+   <div><b>Multilingual copilot (Sarvam AI)</b><span>Voice or text in the merchant's language. It knows which step they're on and the exact error, so it answers that question rather than reciting an FAQ.</span></div>
+   <div><b>Document AI and OCR auto-fill</b><span>Reads PAN, GST and address proofs, checks image quality while they upload, and fills the fields for the merchant to confirm. It reads documents; it never judges whether they're genuine.</span></div>
+   <div><b>Auto-fetch and smart defaults</b><span>With consent, bank-account and GSTIN details come from authorised sources, and the business category is predicted from what's already given. Together with OCR, typed fields fall from 12 to 7.</span></div>
+   <div><b>Agreement explainer and paperwork</b><span>Answers "what will this cost me?" only from the bank-approved agreement, and generates the pre-filled application and a checklist of pending documents from bank templates.</span></div>
+  </div>
+  <h2 id="hears">What the merchant hears</h2>
+  <p>The copilot always knows the current step and error, so a vague question gets a specific answer.</p>
+  <div class="chat">
+   <div class="ex"><span class="step">Step 3 · Business details · Hindi</span>
+    <p class="bub me">"Mujhe GST number kahan milega?"<i>Where do I find my GST number?</i></p>
+    <p class="bub ai"><b>Copilot</b>"Aapka GSTIN aapke GST certificate par likha 15 akshar ka number hai. Consent dene par hum ise khud bhar denge."<i>It's the 15-character number on your GST certificate. Give consent and we'll fill it in for you.</i></p></div>
+   <div class="ex"><span class="step">Step 4 · Documents · Hindi</span>
+    <p class="bub me">"Address toh document mein hai, phir se kyun bharna hai?"<i>The address is already on my document, so why fill it again?</i></p>
+    <p class="bub ai"><b>Copilot</b>"Dobara likhne ki zaroorat nahi. Address humne document se padh liya hai; bas ek baar check karke confirm kar dijiye."<i>No need to type it. We read it from your document; just check it once and confirm.</i></p></div>
+   <div class="ex"><span class="step">Step 6 · Verify and install · Hindi</span>
+    <p class="bub me">"Mera application yahan atak gaya hai."<i>My application is stuck here.</i></p>
+    <p class="bub ai"><b>Copilot</b>"Ek hi kaam baaki hai: video verification. Baaki sab poora ho chuka hai."<i>Only one thing is left: video verification. Everything else is done.</i></p></div>
+  </div>
+  <p class="small">Sample conversations written for this page.</p>
+
+  <h2 id="hood">Under the hood</h2>
+  <p>A chain of separate speech and language models, rather than one large model doing everything:</p>
+  <div class="path" aria-label="Voice pipeline">
+   <span><b>Merchant speaks</b>in the browser</span><i>→</i>
+   <span class="hl"><b>Saaras</b>speech to text, handles Hindi–English mixing</span><i>→</i>
+   <span class="hl"><b>Sarvam LLM</b>answers from the step's context and approved help text</span><i>→</i>
+   <span><b>Policy check</b>grounded, right field, allowed action</span><i>→</i>
+   <span class="hl"><b>Bulbul</b>text to speech</span><i>→</i>
+   <span><b>Merchant hears it</b></span>
+  </div>
+  <p>Language support differs by model, so voice is offered only in languages the whole chain supports. Text help works everywhere else.</p>
+  <h3 style="font-size:19px;margin:22px 0 10px">What the AI sees, and what it never sees</h3>
+  <div class="sees">
+   <div class="yes"><b>Sent to the AI</b><ul><li>Which step the merchant is on</li><li>Their preferred language</li><li>Which field is missing or failed, and the error code</li><li>Bank-approved help text for that field</li></ul></div>
+   <div class="no"><b>Never sent, never allowed</b><ul><li>PAN, Aadhaar or bank-account numbers</li><li>The full application record</li><li>Approving, rejecting or changing any record</li><li>Quoting a fee that isn't in the agreement</li></ul></div>
+  </div>
+  <p>The bank's own backend fetches data through its approved APIs and decides what the copilot may see; the AI never queries bank systems directly. If extraction confidence is low, the field is flagged for the merchant to fix by hand. If the AI service is down, the journey carries on without it.</p>
+  <h3 style="font-size:19px;margin:22px 0 10px">Where it could run</h3>
+  <div class="opts">
+   <div><b>Bank-hosted</b><span>Sarvam models inside the bank's private cloud. Strongest isolation.</span></div>
+   <div><b>Single-tenant</b><span>An isolated vendor-managed deployment, with contractual controls. Less for the bank to run.</span></div>
+   <div><b>Managed API</b><span>Fastest to integrate. Only minimised data leaves, after vendor-risk approval.</span></div>
+  </div>
+  <p>Whichever option is chosen, the bank keeps oversight and audit access, as RBI's IT outsourcing directions require.</p>
+
+  <h2 id="measure">Measuring it</h2>
+  <p>Nothing has run yet, so these are the measures I proposed for a pilot:</p>
+  <ul>
+   <li><b>Completion:</b> share of merchants who finish, and drop-off at each step.</li>
+   <li><b>Speed:</b> time from registration to a submitted application.</li>
+   <li><b>Auto-fill quality:</b> fields the merchant had to correct after OCR or auto-fetch.</li>
+   <li><b>Copilot quality:</b> speech-recognition accuracy by language, answer accuracy and response time.</li>
+   <li><b>Cost:</b> support calls and branch help per application.</li>
+  </ul>
+
+  <h2 id="beyond">Beyond Axis</h2>
+  <p>The same problem shows up wherever India's small businesses and first-time customers meet a form: other banks' merchant acquiring, NBFC loan onboarding, fintech merchant signups and insurance KYC. The buyer is usually the head of merchant acquiring or digital onboarding, with security and compliance signing off. These are the questions a bank will ask first:</p>
+  <div class="tbl"><table>
+   <thead><tr><th>The bank asks</th><th>The design's answer</th></tr></thead>
+   <tbody>
+    <tr><td>Will customer data leave the bank?</td><td>Only a minimised context goes to the model, never IDs or account numbers. It can also run inside the bank's own cloud.</td></tr>
+    <tr><td>What if the AI says something wrong?</td><td>It answers only from approved content, a policy check sits before every reply, and it can't change any record.</td></tr>
+    <tr><td>Do we need a new platform?</td><td>No. It sits inside the existing journey, which works unchanged if the AI is off.</td></tr>
+    <tr><td>How do we start small?</td><td>Pilot one language on the documents step and compare completion against the current flow.</td></tr>
+   </tbody>
+  </table></div>
+
+  <h2 id="status">Status</h2>
+  <div class="result"><p style="margin:0">Design proposed for production. It hasn't been built or deployed, so there are no live results yet. "12 → 7" is the number of fields a merchant types in the design, not a measured outcome.</p></div>
+  <p class="small">No Axis branding or bank data is used on this page.</p>
+  <div class="next"><a href="../axis/index.html">← Axis Bank internet banking</a><a href="../novartis/index.html">Next: Novartis NEST 2.0 →</a></div>
+ </article>
+</div></main>
+</body>
+</html>

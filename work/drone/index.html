@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS-independent drones case · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+.chap div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.chap b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:16px;margin:4px 0}
+.chap span{font-size:13.5px;color:var(--soft)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 14px}
+.path span{padding:8px 12px;border-radius:8px;background:var(--steel2);font-weight:600;font-size:14.5px}
+.path i{font-style:normal;color:var(--red);font-weight:700}
+@media(max-width:700px){.chap{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">Edge AI</span><span class="tag">Go-to-market</span><span class="tag">Hardware</span></div>
+ <h1>GPS-independent drones: from a winning plan to a working pipeline and a go-to-market</h1>
+ <p class="sum">In disaster zones, under bridges and indoors, GPS drops out, and a drone that doesn't know where it is can't deliver or inspect anything. I worked on this one problem in three settings: a first-place business plan, a campus drone programme I led, and edge-AI localisation plus an India-first GTM at a Japanese startup.</p>
+ <div class="meta"><div><span>Roles</span>Secretary, Team Robocon · Embedded AI &amp; Product Strategy Intern, SYNRA</div><div><span>Where</span>BITS Pilani · Hiroshima, Japan</div><div><span>When</span>2024–2026</div><div><span>Recognition</span>Best Innovator, Nucleus 1.0 · NEDO &amp; IJBT fellowships</div></div>
+ <div class="reads"><div class="read"><b>~12 cm</b><span>localisation error vs FARO laser-scan truth</span></div><div class="read"><b>12 min → 2+ hrs</b><span>flight time with tethered power</span></div><div class="read"><b>Ranked 1st</b><span>Nucleus 1.0 · ₹10K</span></div></div>
+</div></header>
+
+<main class="band"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#chapters">Three chapters</a><a href="#insight">Insight</a><a href="#did">What I did</a><a href="#prototype">Simulation</a><a href="#gtm">Go-to-market</a></nav>
+ <article class="prose">
+  <h2 id="chapters">Three chapters, one problem</h2>
+  <div class="chap">
+   <div><span>2024 · BITS Pilani</span><b>Nucleus 1.0</b><span>Business plan for GPS-denied drones in disaster relief and last-mile delivery, using camera–LiDAR SLAM fusion. Ranked 1st among startups.</span></div>
+   <div><span>2023–now · Team Robocon</span><b>Building the programme</b><span>Led 25 members building AI-enabled drones, won a ₹2L grant, and set up the campus's first drone testing facility.</span></div>
+   <div><span>2025–26 · SYNRA, Japan</span><b>Edge AI + GTM</b><span>Real-time localisation on an edge GPU, plus an India-first go-to-market and business model for edge-AI inspection.</span></div>
+  </div>
+  <h2 id="insight">Insight</h2>
+  <p class="insight">The hard part isn't the algorithm; it's what runs on the device. Accuracy has to be traded against on-board compute, and that trade-off shapes the product.</p>
+  <h2 id="did">What I did</h2>
+  <ul>
+   <li><b>Sensor-fusion localisation on an edge GPU:</b> visual SLAM (ROS2, ORB-SLAM3, error-state EKF) combined with map matching on a Jetson AGX Orin. It reached about 12 cm error against FARO laser-scan ground truth.</li>
+   <li><b>Speed over flexibility on the device:</b> benchmarked Grounding DINO + SAM against YOLOv8 and chose YOLOv8 for on-device speed, keeping open-vocabulary detection offline.</li>
+   <li><b>Flight time:</b> extended drone flight from about 12 minutes to over 2 hours with tethered power.</li>
+   <li><b>Grew the ecosystem:</b> secured a ₹2L AUGSD grant and ran Robo-League, a national contest with 50+ teams and ₹70K in prizes.</li>
+  </ul>
+  <h2 id="prototype">Simulation: cut the GPS</h2>
+  <div class="demo">
+   <div class="bar"><h3>What happens when GPS drops mid-route</h3><div class="btns"><button type="button" class="btn red" id="cut">Cut GPS</button><button type="button" class="btn" id="reset">Reset</button></div></div>
+   <div class="screen"><svg id="map" viewBox="0 0 560 304" role="img" aria-label="True route compared with inertial-only and camera-fused estimates after GPS loss" style="width:100%;height:auto"></svg></div>
+   <p class="note">A schematic simulation, not flight data. Inertial-only estimates drift; fusing the camera keeps the estimate on the path. The only measured figure is the ~12 cm result above.</p>
+  </div>
+  <h2 id="gtm">Go-to-market and business model</h2>
+  <p>SYNRA (a Station F Future 40 startup) commercialises edge-AI inspection, and I joined as part of the founding team on fully sponsored NEDO Tech and IJBT fellowships from the Government of Japan. I led the India-first GTM plan. I ranked prospects by asset base and speed to pilot, and sequenced adoption like this:</p>
+  <div class="path"><span>Academia</span><i>→</i><span>Inspection firms</span><i>→</i><span>Government</span></div>
+  <p>After benchmarking contact-sensor and camera-based rivals, we positioned the product on non-contact, full-field measurement. I helped shape the business model: subscription defect reports graded against industry standards, plus an engineer-led consulting tier.</p>
+  <div class="next"><a href="../angelone/index.html">← AngelOne</a><a href="../strategy/index.html">Next: Strategy shorts →</a></div>
+ </article>
+</div></main>
+<script>
+{
+const m=document.getElementById('map'),N=120,CUT=0.32;
+const truth=Array.from({length:N+1},(_,i)=>{const t=i/N;return [30+500*t,150+70*Math.sin(t*Math.PI*2.2)];});
+const imu=truth.map(([x,y],i)=>{const t=i/N,d=Math.max(0,t-CUT);return [x-60*d*d,y+200*d*d+20*d];});
+const vio=truth.map(([x,y],i)=>{const t=i/N,d=Math.max(0,t-CUT);return [x+3*Math.sin(i*.7)*Math.min(1,d*8),y+4*Math.cos(i*.5)*Math.min(1,d*8)];});
+const pl=(p,n)=>p.slice(0,n).map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+const ci=Math.round(CUT*N);
+function draw(n,cut){const k=Math.max(1,n);
+ let g=`<polyline points="${pl(truth,N+1)}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><text x="30" y="40" font-size="13" fill="var(--soft)">True route</text>`;
+ if(cut){const [cx]=truth[ci];
+  g+=`<line x1="${cx}" y1="20" x2="${cx}" y2="250" stroke="var(--red)" stroke-dasharray="4 4"/><text x="${cx+6}" y="30" font-size="13" fill="var(--red)" font-weight="600">GPS lost</text>`;
+  g+=`<polyline points="${pl(imu,k)}" fill="none" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 5"/><polyline points="${pl(vio,k)}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+  g+=`<line x1="300" y1="266" x2="326" y2="266" stroke="var(--red)" stroke-width="3"/><text x="332" y="270" font-size="13" fill="var(--ink)" font-weight="600">Camera + IMU: holds</text><line x1="300" y1="288" x2="326" y2="288" stroke="var(--soft)" stroke-width="2.5" stroke-dasharray="6 5"/><text x="332" y="292" font-size="13" fill="var(--soft)">Inertial only: drifts</text>`;
+ }else g+=`<polyline points="${pl(truth,ci+1)}" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="${truth[ci][0]+8}" y="${truth[ci][1]+24}" font-size="13" fill="var(--ink)">Flying on GPS</text>`;
+ const [dx,dy]=cut?vio[Math.min(k,N)-1]:truth[ci];g+=`<circle cx="${dx}" cy="${dy}" r="7" fill="var(--ink)"/>`;m.innerHTML=g;}
+let raf=0;const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('cut').addEventListener('click',()=>{cancelAnimationFrame(raf);if(still){draw(N,true);return;}let n=ci;const step=()=>{n+=1.2;draw(Math.min(N,Math.round(n)),true);if(n<N)raf=requestAnimationFrame(step);};step();});
+document.getElementById('reset').addEventListener('click',()=>{cancelAnimationFrame(raf);draw(ci,false);});
+draw(ci,false);
+}
+</script>
+</body>
+</html>

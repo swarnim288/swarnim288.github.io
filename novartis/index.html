@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEST 2.0 Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the NEST 2.0 Streamlit dashboard, rebuilt faithfully for the web: dark, dense, operational.
+   IDEA: the team's own 12-page app: sidebar navigation, emoji section headers, metric rows, Plotly charts.
+   PICTURE: each page's real charts (donuts, heatmaps, gauges, radar) drawn from the repo's processed data.
+   COLOUR and TYPE: Streamlit dark (#0e1117 / #262730), the app's palette (#0460a9, #28a745, #ffc107, #dc3545, #17a2b8); Source Sans 3.
+   LAYOUT: fixed sidebar + wide main column like layout="wide"; sidebar collapses to a top menu on phones. */
+:root{color-scheme:dark;--bg:#0e1117;--side:#262730;--card:#1E2530;--line:#3D4654;--ink:#fafafa;--soft:#B0B8C4;--muted:#8b93a1;
+ --blue:#0460a9;--ok:#28a745;--warn:#ffc107;--bad:#dc3545;--info:#17a2b8;--orange:#fd7e14;--accent:#667eea;--tab:#ff4b4b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tab);outline-offset:2px}
+.side{position:fixed;inset:0 auto 0 0;width:260px;background:var(--side);padding:22px 14px;overflow:auto;z-index:5}
+.side .back{display:block;font-size:14px;text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px;color:var(--soft)}
+.side .back:hover{color:var(--ink);border-color:var(--soft)}
+.side .logo{font:700 20px/1.2 "Source Sans 3",sans-serif;margin:0 6px}
+.side .tag{font-style:italic;color:var(--soft);font-size:14px;margin:2px 6px 14px}
+.nav{display:grid;gap:2px}
+.nav a{display:block;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:15px;color:#d5d9e0}
+.nav a:hover{background:#31333f}
+.nav a[aria-current=page]{background:#3a3c4a;color:#fff;font-weight:600}
+.side hr{border:0;border-top:1px solid var(--line);margin:14px 4px}
+.side .small{font-size:13px;color:var(--muted);margin:0 6px}
+.menuBtn{display:none}
+main{margin-left:260px;padding:40px clamp(18px,4vw,64px) 60px;max-width:1500px}
+h1{font:700 clamp(30px,3.6vw,42px)/1.15 "Source Sans 3",sans-serif;margin:8px 0 6px}
+.lede{font-style:italic;color:#d5d9e0;margin:0 0 22px}
+.rule{border:0;border-top:1px solid #31333f;margin:22px 0}
+.sec{font-weight:600;font-size:18px;border-bottom:2px solid var(--accent);padding-bottom:6px;margin:26px 0 14px}
+h2{font:600 26px/1.2 "Source Sans 3",sans-serif;margin:24px 0 12px}
+h3{font:600 20px/1.2 "Source Sans 3",sans-serif;margin:16px 0 8px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 18px;margin:6px 0 10px}
+.metric .l{font-size:14px;color:#d5d9e0}
+.metric .v{font-size:clamp(26px,2.6vw,36px);line-height:1.25;white-space:nowrap}
+.delta{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:#1f2a23;color:#3dd56d;margin-top:2px}
+.delta.bad{background:#3b1e22;color:#ff6c6c}.delta.off{background:#2b2d36;color:var(--soft)}
+.insight{background:var(--card);border-left:4px solid var(--accent);border-radius:10px;padding:16px 20px;margin:16px 0}
+.insight b{color:#fff}
+.note{background:#1c2a3a;color:#8fc1ff;border-radius:8px;padding:12px 16px;font-size:15px;margin:14px 0}
+.okbox{background:#173326;color:#7ee2a8;border-radius:8px;padding:12px 16px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1.3fr) minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #22252f}
+.row .nm{font-weight:600}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 7px;border-radius:4px;margin:2px 3px 2px 0;white-space:nowrap}
+.p-bad{background:var(--bad);color:#fff}.p-or{background:var(--orange);color:#fff}.p-warn{background:var(--warn);color:#111}.p-ok{background:var(--ok);color:#fff}.p-info{background:var(--info);color:#fff}.p-gray{background:#4a5060;color:#fff}
+.badge{border-radius:14px;padding:6px 12px;font-weight:700;font-size:14px;text-align:left;line-height:1.25;min-width:6.4em}
+.b-ex{background:#d4edda;color:#155724}.b-gd{background:#d1ecf1;color:#0c5460}.b-at{background:#fff3cd;color:#856404}.b-cr{background:#f8d7da;color:#721c24}
+.sbtn{border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink);white-space:nowrap;font-size:14px}
+.sbtn:hover{border-color:var(--tab);color:var(--tab)}
+.sbtn.primary{background:var(--tab);border-color:var(--tab);color:#fff}
+.alert{background:var(--card);border-left:4px solid var(--bad);border-radius:8px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}
+.alert.hp{border-left-color:var(--orange)}
+.alert .t{font-weight:600}
+.alert .m{font-size:14px;color:#d5d9e0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.qa h3{margin-top:0}
+.qa p{color:#d5d9e0;font-size:15px;min-height:3.2em}
+.tabs{display:flex;flex-wrap:wrap;gap:18px;border-bottom:1px solid #31333f;margin:18px 0 14px}
+.tabs button{background:none;border:0;padding:8px 0;cursor:pointer;color:#d5d9e0;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--tab);border-bottom-color:var(--tab)}
+.chart{width:100%;min-height:340px}
+.chart.sm{min-height:280px}.chart.lg{min-height:520px}
+.tbl{overflow-x:auto;border:1px solid #31333f;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:#1a1c24;text-align:left;font-weight:600;color:#d5d9e0;padding:8px 10px;border-bottom:1px solid #31333f;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid #22252f;white-space:nowrap}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:#1a1c24}
+label.f{display:block;font-size:14px;color:#d5d9e0;margin-bottom:4px}
+select,input[type=text],input[type=number]{background:#262730;border:1px solid #31333f;border-radius:8px;min-height:42px;padding:0 10px;width:100%;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--tab)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0 16px}
+.kcard{border-radius:10px;padding:18px;text-align:center;color:#fff}
+.kcard .v{font:700 32px/1.1 "Source Sans 3",sans-serif}.kcard .l{font-size:15px;opacity:.95;margin-top:6px}
+.k-bad{background:linear-gradient(135deg,#dc3545,#c82333)}.k-warn{background:linear-gradient(135deg,#ffc107,#e0a800);color:#111}.k-info{background:linear-gradient(135deg,#17a2b8,#138496)}.k-ok{background:linear-gradient(135deg,#28a745,#1e7e34)}
+.prio{background:var(--card);border-left:4px solid var(--ok);border-radius:10px;padding:14px 18px;margin:14px 0}
+.explain{border:1px solid #31333f;border-radius:8px;margin:12px 0}
+.explain summary{padding:10px 14px;cursor:pointer;font-size:15px}
+.explain .in{padding:4px 18px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;font-size:15px}
+.explain p{margin:6px 0}
+.iss{border:1px solid #31333f;border-radius:8px;margin-bottom:8px}
+.iss summary{padding:9px 12px;cursor:pointer;font-size:14.5px;list-style-position:inside}
+.iss .in{padding:4px 14px 12px;font-size:14.5px;color:#d5d9e0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+.chat{display:grid;gap:10px;margin:14px 0}
+.msg{padding:12px 16px;border-radius:10px;max-width:820px}
+.msg.u{background:#262730;justify-self:end}.msg.a{background:var(--card);border-left:3px solid var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.foot{color:#6b7280;font-size:13px;text-align:center;margin-top:40px}
+.loading{color:var(--soft);padding:30px 0}
+@media(max-width:1100px){.grid2,.grid2e,.grid3{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+ .side{position:static;width:auto;padding:12px}.side .nav{display:none}.side.open .nav{display:grid}
+ .menuBtn{display:block;width:100%;margin-top:8px}.side .tag,.side .small,.side hr{display:none}
+ main{margin-left:0;padding:20px 16px 40px}
+ .row{grid-template-columns:minmax(0,1fr) auto;}.row .r2,.row .r3{grid-column:1/-1}
+ .explain .in,.iss .in{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<aside class="side" id="side">
+ <a class="back" href="../work/novartis/index.html">← Case study · Swarnim Jain</a>
+ <div class="logo">🏥 NEST 2.0</div>
+ <div class="tag">Clinical Trial Intelligence</div>
+ <button type="button" class="sbtn menuBtn" id="menuBtn" aria-expanded="false" aria-controls="nav">Pages ▾</button>
+ <nav class="nav" id="nav" aria-label="Dashboard pages"></nav>
+ <hr>
+ <p class="small">Web rebuild of the NEST 2.0 Streamlit dashboard (Novartis NEST 2.0, Grand Finalist, Top 5 of 33,000+). Data: the repo's processed layers, built from Novartis's anonymized competition data.</p>
+ <hr>
+ <p class="small"><a href="https://github.com/Pinned-Knight/NEST_2.0_NovaSolve">Source on GitHub</a></p>
+</aside>
+<main id="main"><div class="loading">Loading dashboard data…</div></main>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>
+{
+/* ================= constants (from the repo) ================= */
+const PAGES=[['command-center','🏠','Command Center'],['study','📚','Study Deep Dive'],['site','📍','Site Explorer'],['subject','👤','Subject 360°'],['sae','🔴','SAE Tracker'],['queries','📝','Query & Signature'],['gaps','📄','Data Gaps'],['coding','💊','Coding Backlog'],['ai','🤖','AI Assistant'],['issues','📋','Issue Tracker'],['signals','📡','Signal Intelligence'],['priority','🎯','Intervention Priority']];
+const PR=['Immediate Action Required','Proactive Correction','Watchlist','Routine Monitoring'],RD=['Ready','Stable','At Risk','Blocked'],RK=['Low','Medium','High','Critical'];
+const SIGS=['signal_safety_alert','signal_high_open_queries','signal_overdue_signatures','signal_never_signed_crfs','signal_pending_sdv','signal_visit_compliance_risk','signal_page_completion_risk','signal_lab_data_gap','signal_coding_backlog','signal_edrr_block','signal_dqi_critical','signal_dqi_needs_attention'];
+const SIGN={signal_safety_alert:'Safety Alert (SAE)',signal_high_open_queries:'High Open Queries',signal_overdue_signatures:'Overdue Signatures',signal_never_signed_crfs:'Never-Signed CRFs',signal_pending_sdv:'Pending SDV',signal_visit_compliance_risk:'Visit Compliance Risk',signal_page_completion_risk:'Page Completion Risk',signal_lab_data_gap:'Lab Data Gap',signal_coding_backlog:'Coding Backlog',signal_edrr_block:'EDRR Block',signal_dqi_critical:'Critical DQI Score',signal_dqi_needs_attention:'DQI Needs Attention'};
+const COMP=[['Open Queries',20,6],['Signatures',20,25],['SAE Issues',15,10],['Missing Pages',10,6],['Missing Visits',10,2],['Lab Issues',10,70],['Uncoded Terms',10,5],['EDRR Issues',5,1]];
+const PCOL={'Immediate Action Required':'#dc3545','Proactive Correction':'#fd7e14','Watchlist':'#ffc107','Routine Monitoring':'#28a745'};
+const RDCOL={Ready:'#28a745',Stable:'#17a2b8','At Risk':'#ffc107',Blocked:'#dc3545'},RKCOL={Low:'#28a745',Medium:'#ffc107',High:'#fd7e14',Critical:'#dc3545'};
+const MATRIX={Ready:[3,2,1,0],Stable:[2,1,0,0],'At Risk':[1,0,0,0],Blocked:[0,0,0,0]}; // index into PR by risk index
+const WHY_Q={Ready:'Data quality is excellent (DQI ≥ 90). Subject data meets all completeness and compliance thresholds.',Stable:'Data quality is good (DQI 75–89). Minor gaps exist but data is usable for interim analyses.','At Risk':'Data quality needs attention (DQI 50–74). Multiple quality dimensions are degraded. Intervention needed to prevent further decay.',Blocked:'Data quality is critical (DQI < 50). Subject data is unreliable for decision-making. Immediate remediation required.'};
+const WHY_R={Low:'Risk is contained. Signals are emerging or low-rate with limited operational impact.',Medium:'Moderate risk. Persistent signals require monitoring and may need proactive steps.',High:'Elevated risk. Chronic or high-severity signals require corrective action within defined timelines.',Critical:'Maximum risk. Safety signals or critical severity — regulatory exposure demands immediate action.'};
+const PLAN={signal_safety_alert:['Safety Team','Review SAE discrepancies and reconcile with safety database within 24 hours. Escalate unresolved discrepancies to Medical Monitor.','24 hours','Safety Team → Medical Monitor → Sponsor Safety','Patient safety & regulatory compliance at risk. Unresolved SAE discrepancies can trigger FDA Form 483 findings and clinical hold.'],
+ signal_high_open_queries:['Data Management','Prioritize resolution of oldest queries. Contact site for clarification on queries >14 days old. Batch similar queries for efficient resolution.','48-72 hours','DM → CRA → Site Coordinator','Data integrity degradation. Open queries delay database lock and increase error propagation across downstream analyses.'],
+ signal_overdue_signatures:['CRA','Contact PI/Sub-I for signature completion. Verify delegation log is current. Schedule monitoring visit if patterns persist.','5 business days','CRA → Site Monitor Lead → Study Lead','GCP non-compliance risk. Overdue CRF signatures violate 21 CFR Part 11 and may invalidate source data verification.'],
+ signal_never_signed_crfs:['CRA','Identify root cause (training gap, system access, workload). Provide targeted support. Consider delegation log updates.','7 business days','CRA → Clinical Lead → Study Lead','Systematic documentation gap. Never-signed CRFs indicate process breakdown requiring root cause investigation.'],
+ signal_pending_sdv:['CRA','Prioritize SDV completion during next monitoring visit. Focus on critical safety and efficacy data first.','Next monitoring visit','CRA → Site Monitor Lead','Monitoring quality risk. Pending SDV means data has not been independently verified against source.'],
+ signal_visit_compliance_risk:['CRA','Review visit schedule adherence. Contact site coordinator to reschedule missed visits. Document protocol deviations if applicable.','3 business days','CRA → Site Coordinator → Protocol Team','Protocol deviation exposure. Missed visits create data gaps that may affect endpoint evaluation.'],
+ signal_page_completion_risk:['Data Management','Identify incomplete eCRF pages. Send targeted data entry reminders to site. Verify against source documents during monitoring.','5 business days','DM → CRA → Site Coordinator','CRF completeness risk. Missing pages degrade data availability for interim and final analyses.'],
+ signal_lab_data_gap:['CRA','Review lab transfer process. Check central lab connectivity. Manually reconcile missing lab values with source.','5 business days','CRA → Central Lab Liaison → DM','Safety monitoring gap. Missing lab data means adverse trends may go undetected.'],
+ signal_coding_backlog:['Medical Coder','Prioritize uncoded MedDRA/WHODrug terms. Escalate ambiguous terms to medical review. Update coding dictionary if needed.','7 business days','Medical Coder → Coding Lead → Medical Monitor','Coding delay affects MedDRA/WHODrug reconciliation. Unmapped terms delay safety signal detection.'],
+ signal_edrr_block:['Data Management','Investigate EDC-EDRR reconciliation discrepancy. Verify transfer specifications. Coordinate with vendor if systemic.','48 hours','DM → EDC Admin → Vendor','eSource-EDC reconciliation failure. EDRR blocks prevent data from flowing through validation pipeline.'],
+ signal_dqi_critical:['Study Lead','Conduct root cause analysis for critical DQI. Schedule site remediation call. Consider increased monitoring frequency.','24-48 hours','Study Lead → Clinical Operations Director → Sponsor','Composite quality failure. Subject data quality is below minimum threshold across multiple dimensions.'],
+ signal_dqi_needs_attention:['Study Lead','Review contributing factors to DQI decline. Prioritize top 3 issue categories for site improvement plan.','1 week','Study Lead → CRA → Site','Quality trending downward. Pre-emptive intervention can prevent escalation to Critical DQI.']};
+const DARK={paper_bgcolor:'rgba(0,0,0,0)',plot_bgcolor:'rgba(0,0,0,0)',font:{color:'#fafafa',family:'Source Sans 3, sans-serif',size:13},margin:{l:10,r:10,t:36,b:10},xaxis:{gridcolor:'#31333f',zerolinecolor:'#31333f',automargin:true},yaxis:{gridcolor:'#31333f',zerolinecolor:'#31333f',automargin:true},legend:{bgcolor:'rgba(0,0,0,0)'}};
+const CFG={displayModeBar:false,responsive:true};
+
+/* ================= data ================= */
+let P,SITES,DOM,ISS,SUBJ=null;
+const fmt=n=>Number(n).toLocaleString('en-US');
+const num=s=>Number(String(s).replace(/\D+/g,''))||0;
+const sortStudies=a=>a.slice().sort((x,y)=>num(x)-num(y));
+const dqiCat=d=>d>=90?'Excellent':d>=75?'Good':d>=50?'Needs Attention':'Critical';
+const badge=d=>{const c=dqiCat(d);return `<span class="badge ${c==='Excellent'?'b-ex':c==='Good'?'b-gd':c==='Needs Attention'?'b-at':'b-cr'}">${d} -<br>${c==='Needs Attention'?'Attention':c}</span>`;};
+const pillFor=(t,txt)=>`<span class="pill ${t}">${txt}</span>`;
+const tierPill=p=>pillFor(p===PR[0]?'p-bad':p===PR[1]?'p-or':p===PR[2]?'p-warn':'p-ok',p);
+const rdPill=r=>pillFor(r==='Ready'?'p-ok':r==='Stable'?'p-info':r==='At Risk'?'p-warn':'p-bad',r);
+const rkPill=r=>pillFor(r==='Low'?'p-ok':r==='Medium'?'p-warn':r==='High'?'p-or':'p-bad','Risk: '+r);
+function metrics(list){return `<div class="metrics">${list.map(([l,v,d,cls])=>`<div class="metric"><div class="l">${l}</div><div class="v">${v}</div>${d?`<span class="delta ${cls||''}">${d}</span>`:''}</div>`).join('')}</div>`;}
+const plot=(id,data,layout={})=>{const el=document.getElementById(id);if(!el||!window.Plotly)return;Plotly.newPlot(el,data,Object.assign({},DARK,layout,{xaxis:Object.assign({},DARK.xaxis,layout.xaxis||{}),yaxis:Object.assign({},DARK.yaxis,layout.yaxis||{}),margin:Object.assign({},DARK.margin,layout.margin||{})}),CFG);};
+async function loadSubjects(){if(SUBJ)return SUBJ;const r=await fetch('data/subjects.json');const a=await r.json();
+ SUBJ=a.map(x=>({k:x[0],st:x[1],si:x[2],dqi:x[3],c:x.slice(4,12),rd:RD[x[12]],rk:RK[x[13]],pr:PR[x[14]],w:x[15]>=0?SIGS[x[15]]:'',stab:x[16],sev:x[17],bits:x[18],mr:x[19],ppr:PR[x[20]]}));return SUBJ;}
+const sigList=b=>SIGS.filter((s,i)=>b&(1<<i));
+const go=(page,param)=>{if(param){if(page==='study')STATE.study=param;if(page==='site'){const [a,b]=param.split('|');STATE.study=a;STATE.site=b;}if(page==='subject')STATE.subject=param;}if(location.hash.slice(1)===page)render();else location.hash=page;};
+let STATE={study:null,site:null,subject:null,tab:{}};
+
+/* ================= pages ================= */
+const R={};
+R['command-center']=()=>{
+ const k=P.kpi,pct=(k.flagged/k.subjects*100).toFixed(1),pen=P.pen;
+ const nm={open_queries:'Open Queries',signature_issues:'Signature Issues',sae_issues_count:'SAE Issues'};
+ const attn=P.dqicat['Needs Attention']||0,crit=P.dqicat['Critical']||0;
+ return `<h1>🏠 Command Center</h1><p class="lede">NEST 2.0 — Clinical Trial Data Intelligence Platform</p><hr class="rule">
+ <div class="sec">📈 Portfolio Overview</div>
+ ${metrics([['📚 Studies',k.studies],['📍 Sites',fmt(k.sites_all)],['👥 Subjects',fmt(k.subjects)],['📊 Portfolio DQI',k.dqi,'↑ Excellent'],['🔴 Immediate Action',fmt(k.iar),'↑ Intervention Priority','off'],['⚠️ Flagged Subjects',fmt(k.flagged),`↑ ${pct}% of total`,'bad']])}
+ <div class="insight"><b>📊 DQI Insight</b><br><span style="color:#d5d9e0">Top penalty drivers (portfolio avg):</span><br>${pen.map(([c,v,w],i)=>`${['🔴','🟠','🟡'][i]} <b>${nm[c]||c}</b> −${v} pts avg (${w}% weight)`).join('<br>')}<br>🟡 <b>${fmt(attn)}</b> subjects need attention (DQI 50–74) · 🔴 <b>${crit}</b> critical (DQI &lt; 50)</div>
+ <div class="note">🤖 <b>AI Executive Summary</b> — in the original app, Gemini 2.5 Flash writes a portfolio briefing from this page's data. It needs an API key, so it's off in this web rebuild; every number below is deterministic.</div>
+ <div class="grid2"><div><div class="sec">🏥 Study Health Matrix</div><p style="font-weight:600;margin:0 0 6px">Ranked by Signal Intelligence Priority — click a study to drill down →</p>
+  ${P.studies.map(s=>`<div class="row"><span class="nm">${s.id}</span><span class="r2">${s.pr[0]?pillFor('p-bad','🔴 '+fmt(s.pr[0])+' IAR'):''}${s.pr[1]?pillFor('p-or','🟠 '+fmt(s.pr[1])+' Proactive'):''}${s.risk==='Critical'?pillFor('p-bad','⚠️ Critical Risk'):s.risk==='High'?pillFor('p-or','⚠️ High Risk'):''}</span><span class="r3">👥 ${fmt(s.subj)} · 📍 ${fmt(s.sites)}</span>${badge(s.dqi)}<button type="button" class="sbtn" data-go="study" data-p="${s.id}">View →</button></div>`).join('')}</div>
+ <div><div class="sec">🚨 Critical Alerts</div>${P.alerts.map(a=>`<div class="alert"><div><div class="t">🔴 Immediate Action Required</div><div class="m">${a.st} / ${a.si} / ${a.k.replace(a.st+'_','')}</div><div class="m">DQI: ${a.dqi} ${rdPill(a.rd)}${rkPill(a.rk)}</div></div><button type="button" class="sbtn" data-go="subject" data-p="${a.k}" aria-label="Open ${a.k}">→</button></div>`).join('')}
+ <div class="sec">⚠️ High Priority</div><div id="hpList" class="loading">Loading…</div></div></div>
+ <hr class="rule"><div class="sec">📊 Analytics Overview</div>
+ <div class="grid3"><div><h3>DQI Distribution</h3><div id="c1" class="chart sm"></div></div><div><h3>Issue Breakdown</h3><div id="c2" class="chart sm"></div></div><div><h3>Signal Distribution</h3><div id="c3" class="chart sm"></div></div></div>
+ <hr class="rule"><div class="sec">🚀 Quick Access</div>
+ <div class="grid4">${[['🔴 SAE Tracker','Browse all SAE discrepancy records across studies','sae'],['📝 Query Monitor','View open queries and signature compliance','queries'],['📄 Data Gaps','Missing pages, visits, lab data, EDRR issues','gaps'],['💊 Coding Backlog','MedDRA and WHODrug uncoded terms','coding']].map(([t,d,p])=>`<div class="qa"><h3>${t}</h3><p>${d}</p><button type="button" class="sbtn" style="width:100%" data-go="${p}">Open ${t.slice(3)} →</button></div>`).join('')}</div>`;
+};
+R['command-center'].after=async()=>{
+ const c=P.dqicat,lab=['Excellent','Good','Needs Attention','Critical'];
+ plot('c1',[{type:'pie',hole:.45,labels:lab,values:lab.map(x=>c[x]||0),marker:{colors:['#28a745','#17a2b8','#ffc107','#dc3545']},textinfo:'value+percent',sort:false}],{showlegend:false,annotations:[{text:String(Math.round(P.kpi.dqi)),showarrow:false,font:{size:22}}]});
+ const is=Object.entries(P.issues).sort((a,b)=>a[1]-b[1]);
+ plot('c2',[{type:'bar',orientation:'h',y:is.map(x=>x[0]),x:is.map(x=>x[1]),text:is.map(x=>fmt(x[1])),textposition:'outside',marker:{color:is.map(x=>x[0]==='SAE'?'#dc3545':x[0]==='Signatures'||x[0]==='Queries'?'#fd7e14':x[0]==='Uncoded'?'#17a2b8':'#ffc107')}}],{xaxis:{showgrid:false,showticklabels:false}});
+ const sd=Object.entries(P.sigdist).slice(0,6);
+ plot('c3',[{type:'bar',x:sd.map(x=>SIGN[x[0]].replace(' (SAE)','')),y:sd.map(x=>x[1]),text:sd.map(x=>fmt(x[1])),textposition:'outside',marker:{color:sd.map((x,i)=>i===0?'#dc3545':i<3?'#fd7e14':'#ffc107')}}],{xaxis:{tickangle:40}});
+ const S=await loadSubjects();const hp=S.filter(s=>s.pr===PR[1]).sort((a,b)=>a.dqi-b.dqi).slice(0,5);
+ const el=document.getElementById('hpList');if(el)el.outerHTML=hp.map(s=>`<div class="alert hp"><div class="m">${s.st} / ${s.k.replace(s.st+'_','')} · DQI ${s.dqi}</div><button type="button" class="sbtn" data-go="subject" data-p="${s.k}" aria-label="Open ${s.k}">→</button></div>`).join('');
+};
+
+R.study=()=>{
+ const st=STATE.study||P.studies[0].id,s=P.studies.find(x=>x.id===st);STATE.study=st;
+ const tab=STATE.tab.study||'sites';
+ return `<h1>📚 Study Deep Dive: ${st}</h1><p class="lede">Comprehensive study analysis with site-level drill-down</p>
+ <div style="max-width:320px"><label class="f" for="stSel">Select study</label><select id="stSel">${sortStudies(P.studies.map(x=>x.id)).map(id=>`<option ${id===st?'selected':''}>${id}</option>`).join('')}</select></div>
+ <hr class="rule"><div class="sec">📈 Study Performance Metrics</div>
+ ${metrics([['Avg DQI Score',s.dqi],['Total Subjects',fmt(s.subj)],['Total Sites',fmt(s.sites)],['Flagged',fmt(s.flagged),`↑ ${(s.flagged/s.subj*100).toFixed(1)}%`,'bad'],['Safety Alerts',fmt(s.safety)],['Open Queries',fmt(s.open)]])}
+ <hr class="rule"><div class="tabs" role="tablist">${[['sites','🏥 Site Comparison'],['dqi','📊 DQI Analysis'],['sig','🔔 Signals & Issues'],['subj','👥 Subject List']].map(([k,t])=>`<button type="button" role="tab" data-tab="study:${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div>
+ <div id="tabBody"></div>`;
+};
+R.study.after=async()=>{
+ document.getElementById('stSel').onchange=e=>{STATE.study=e.target.value;render();};
+ const st=STATE.study,tab=STATE.tab.study||'sites',body=document.getElementById('tabBody');
+ const sites=SITES.filter(x=>x[0]===st);
+ if(tab==='sites'){
+  const top=sites.slice().sort((a,b)=>b[14]-a[14]||a[3]-b[3]).slice(0,30);
+  body.innerHTML=`<h2>Site Performance Ranking</h2><div class="grid2e"><div><div id="sc" class="chart lg"></div></div><div><h3>Site Summary — Priority Order</h3><p style="font-weight:600;margin:0 0 6px">Click a site to drill down →</p>${top.slice(0,14).map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto auto auto"><span class="nm">${x[1]} (${x[2]} subj)</span><span>${x[14]?pillFor('p-bad','🔴 '+x[14]+' IAR'):''}${x[15]?pillFor('p-or','🟠 '+x[15]):''}</span>${badge(x[3])}<button type="button" class="sbtn" data-go="site" data-p="${st}|${x[1]}">View</button></div>`).join('')}</div></div>`;
+  const ch=top.slice().reverse();
+  plot('sc',[{type:'bar',orientation:'h',y:ch.map(x=>x[1]),x:ch.map(x=>x[3]),text:ch.map(x=>x[14]?`${x[3]} | IAR:${x[14]}`:String(x[3])),textposition:'outside',marker:{color:ch.map(x=>x[14]?'#dc3545':'#28a745')}}],{title:{text:'Site Rankings — Signal Intelligence Priority',font:{size:15}},xaxis:{range:[0,115],title:{text:'DQI Score'}},height:Math.max(420,ch.length*22),shapes:[50,75,90].map((v,i)=>({type:'line',x0:v,x1:v,y0:0,y1:1,yref:'paper',line:{dash:'dash',color:['#dc3545','#ffc107','#28a745'][i],width:1.5}}))});
+ }else if(tab==='dqi'){
+  body.innerHTML=`<h2>DQI Distribution across sites</h2><div class="grid2e"><div id="d1" class="chart"></div><div id="d2" class="chart"></div></div>`;
+  plot('d1',[{type:'histogram',x:sites.map(x=>x[3]),nbinsx:20,marker:{color:'#0460a9'}}],{title:{text:'Site DQI scores',font:{size:15}},xaxis:{title:{text:'DQI'}},yaxis:{title:{text:'Sites'}}});
+  const comp=[['Open Queries',s=>s[6],20,6],['Signatures',s=>s[7],20,25],['SAE Issues',s=>s[8],15,10],['Missing Pages',s=>s[9],10,6],['Missing Visits',s=>s[10],10,2],['Lab Issues',s=>s[11],10,70],['Uncoded Terms',s=>s[12],10,5],['EDRR Issues',s=>s[13],5,1]];
+  const tot=comp.map(([n,f])=>sites.reduce((a,x)=>a+f(x),0));
+  plot('d2',[{type:'bar',x:comp.map(c=>`${c[0]} (${c[2]}%)`),y:tot,marker:{color:'#fd7e14'},text:tot.map(fmt),textposition:'outside'}],{title:{text:'Issue totals by DQI component',font:{size:15}},xaxis:{tickangle:35}});
+ }else if(tab==='sig'){
+  const s=P.studies.find(x=>x.id===st);const lab=['Immediate','Proactive','Watchlist','Routine'];
+  body.innerHTML=`<h2>Signals & Issues</h2><div class="grid2e"><div id="g1" class="chart"></div><div id="g2" class="chart"></div></div>`;
+  plot('g1',[{type:'pie',hole:.5,labels:PR,values:s.pr,marker:{colors:PR.map(p=>PCOL[p])},sort:false}],{title:{text:'Intervention priority',font:{size:15}}});
+  const sev=['Critical','High','Medium','Low'];plot('g2',[{type:'bar',x:sev,y:sev.map(v=>P.sevstudy[st+'|'+v]||0),marker:{color:['#dc3545','#fd7e14','#ffc107','#17a2b8']}}],{title:{text:'Signal severity',font:{size:15}}});
+ }else{
+  body.innerHTML='<div class="loading">Loading subjects…</div>';const S=await loadSubjects();const list=S.filter(x=>x.st===st).sort((a,b)=>PR.indexOf(a.pr)-PR.indexOf(b.pr)||a.dqi-b.dqi).slice(0,80);
+  body.innerHTML=`<h2>Subjects needing attention (${fmt(S.filter(x=>x.st===st).length)})</h2>${subjTable(list)}`;
+ }
+};
+const subjTable=list=>`<div class="tbl"><table><thead><tr><th>Subject</th><th>Site</th><th>Readiness</th><th>Risk</th><th>Priority</th><th>DQI</th><th>Worst signal</th></tr></thead><tbody>${list.map(x=>`<tr class="click" data-go="subject" data-p="${x.k}" tabindex="0"><td>${x.k}</td><td>${x.si}</td><td>${x.rd}</td><td>${x.rk}</td><td>${x.pr}</td><td class="n">${x.dqi}</td><td>${SIGN[x.w]||'—'}</td></tr>`).join('')}</tbody></table></div>`;
+
+R.site=()=>{
+ let st=STATE.study||P.studies[0].id;const inStudy=SITES.filter(x=>x[0]===st).sort((a,b)=>b[14]-a[14]||a[3]-b[3]);
+ let si=STATE.site&&inStudy.find(x=>x[1]===STATE.site)?STATE.site:inStudy[0][1];STATE.site=si;STATE.study=st;
+ const x=inStudy.find(z=>z[1]===si);const comp=[[6,'Open Queries',20,6],[7,'Signature Issues',20,25],[8,'SAE Issues',15,10],[9,'Missing Pages',10,6],[10,'Missing Visits',10,2],[11,'Lab Issues',10,70],[12,'Uncoded Terms',10,5],[13,'EDRR Issues',5,1]];
+ const worst=comp.map(c=>[c[1],c[2]*Math.min(x[c[0]]/x[2]/c[3],1)]).sort((a,b)=>b[1]-a[1])[0];
+ return `<h1>📍 Site Explorer: ${si}</h1><p class="lede">Study: ${st}${x[16]?' · '+x[16]:''}</p>
+ <div class="filters" style="max-width:640px"><div><label class="f" for="s1">Study</label><select id="s1">${sortStudies(P.studies.map(z=>z.id)).map(id=>`<option ${id===st?'selected':''}>${id}</option>`).join('')}</select></div><div><label class="f" for="s2">Site (priority order)</label><select id="s2">${inStudy.slice(0,400).map(z=>`<option ${z[1]===si?'selected':''} value="${z[1]}">${z[1]}${z[14]?` · ${z[14]} IAR`:''}</option>`).join('')}</select></div></div>
+ <hr class="rule"><div class="sec">📈 Site Performance Metrics</div>
+ ${metrics([['Site DQI',x[3].toFixed(1)],['Subjects',x[2]],['Flagged',x[4],`↑ ${(x[4]/x[2]*100).toFixed(1)}%`,'bad'],['Safety Alerts',x[5]],['Open Queries',fmt(x[6])],['Signature Issues',fmt(x[7])]])}
+ <div class="note">🤖 <b>AI-Powered Site Analysis</b> — Gemini writes a site health assessment here in the original app. Off in this web rebuild.</div>
+ <hr class="rule"><div class="grid2e" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)"><div><h2>DQI Score</h2><div id="gauge" class="chart sm"></div><div class="${x[3]>=90?'okbox':'note'}">${x[3]>=90?'✅ Excellent — Site performing well':x[3]>=75?'🔵 Good — minor gaps':x[3]>=50?'🟡 Needs attention':'🔴 Critical — remediation required'}</div></div>
+ <div><h2>Issue Breakdown</h2><div id="ib" class="chart sm"></div><div class="note">📊 <b>DQI Interpretation:</b> This site's quality is primarily impacted by <b>${worst[0]}</b> (avg penalty −${worst[1].toFixed(1)} pts). ${x[14]} subjects need immediate action, ${x[15]} proactive correction.</div></div></div>
+ <div class="sec">🕸️ Site Quality Profile</div><div id="radar" class="chart"></div>
+ <div class="sec">👥 Subjects needing attention</div><div id="siteSubj" class="loading">Loading…</div>`;
+};
+R.site.after=async()=>{
+ document.getElementById('s1').onchange=e=>{STATE.study=e.target.value;STATE.site=null;render();};
+ document.getElementById('s2').onchange=e=>{STATE.site=e.target.value;render();};
+ const x=SITES.find(z=>z[0]===STATE.study&&z[1]===STATE.site);
+ plot('gauge',[{type:'indicator',mode:'gauge+number',value:x[3],title:{text:'Site Average'},gauge:{axis:{range:[0,100]},bar:{color:x[3]>=90?'#28a745':x[3]>=75?'#17a2b8':x[3]>=50?'#ffc107':'#dc3545'},steps:[{range:[0,50],color:'#3b1e22'},{range:[50,75],color:'#3f3414'},{range:[75,100],color:'#173326'}]}}],{margin:{t:50,b:10}});
+ const comp=[[13,'EDRR Issues (5%)'],[12,'Uncoded Terms (10%)'],[11,'Lab Issues (10%)'],[10,'Missing Visits (10%)'],[9,'Missing Pages (10%)'],[8,'SAE Issues (15%)'],[7,'Signature Issues (20%)'],[6,'Open Queries (20%)']];
+ plot('ib',[{type:'bar',orientation:'h',y:comp.map(c=>c[1]),x:comp.map(c=>x[c[0]]),marker:{color:'#fd7e14'},text:comp.map(c=>fmt(x[c[0]])),textposition:'outside'}],{title:{text:'Issue Totals by Component (with DQI Weight)',font:{size:14}},xaxis:{title:{text:'Count'}}});
+ const th=[[6,6],[7,25],[8,10],[9,6],[10,2],[11,70],[12,5],[13,1]],nm=['Open Queries','Signature Issues','Sae Issues','Missing Pages','Missing Visits','Lab Issues','Uncoded Terms','Edrr Issues'];
+ const r=th.map(([i,t])=>Math.min(x[i]/x[2]/t,1)*100);
+ plot('radar',[{type:'scatterpolar',r:r.concat(r[0]),theta:nm.concat(nm[0]),fill:'toself',line:{color:'#667eea'},fillcolor:'rgba(102,126,234,.35)'}],{polar:{bgcolor:'rgba(0,0,0,0)',radialaxis:{range:[0,100],gridcolor:'#31333f',ticksuffix:'%'},angularaxis:{gridcolor:'#31333f'}},title:{text:'Site Quality Profile (penalty as % of cap; lower = better)',font:{size:14}},height:420});
+ const S=await loadSubjects();const list=S.filter(z=>z.st===STATE.study&&z.si===STATE.site).sort((a,b)=>PR.indexOf(a.pr)-PR.indexOf(b.pr)||a.dqi-b.dqi);
+ document.getElementById('siteSubj').outerHTML=list.length?subjTable(list.slice(0,60)):'<div class="okbox">✅ No subjects at this site need attention.</div>';
+};
+
+R.subject=()=>`<div id="subjBody" class="loading">Loading subject…</div>`;
+R.subject.after=async()=>{
+ const S=await loadSubjects();let s=S.find(z=>z.k===STATE.subject)||S.find(z=>z.k===P.alerts[0].k);STATE.subject=s.k;
+ const pts=s.c.map((v,i)=>-(COMP[i][1]*Math.min(v/COMP[i][2],1)));
+ const pl=PLAN[s.w];const sigs=sigList(s.bits);
+ const rkIdx=RK.indexOf(s.rk);
+ document.getElementById('subjBody').outerHTML=`<h1>👤 Subject 360°: ${s.k.replace(s.st+'_','')}</h1><p class="lede">${s.st} / ${s.si}</p>
+ <div class="filters" style="max-width:640px"><div><label class="f" for="sk">Find a subject (needs-attention list)</label><input type="text" id="sk" list="skl" value="${s.k}" autocomplete="off"><datalist id="skl">${S.filter(z=>z.st===s.st).slice(0,300).map(z=>`<option value="${z.k}">`).join('')}</datalist></div></div>
+ <hr class="rule"><div class="grid2e" style="grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)"><div><div id="sg" class="chart sm"></div><div class="${s.dqi>=90?'okbox':'note'}">${s.dqi>=90?'✅ Excellent':s.dqi>=75?'🔵 Good':s.dqi>=50?'🟡 Needs Attention':'🔴 Critical'}</div></div>
+ <div><h2 style="margin-top:0">📊 Issue Summary (Weighted)</h2>${metrics(COMP.map((c,i)=>[`${c[0]} (${c[1]}%)`,fmt(s.c[i]),`${pts[i]<0?'↓':'↑'} ${pts[i].toFixed(1)} pts`,pts[i]<0?'bad':'off']))}</div></div>
+ <div class="prio" style="border-left-color:${PCOL[s.pr]}"><b>Intervention Priority</b><br>${rdPill('📊 '+s.rd).replace('📊 '+s.rd,'📊 '+s.rd)}${pillFor(s.rk==='Low'?'p-ok':s.rk==='Medium'?'p-warn':s.rk==='High'?'p-or':'p-bad','🚨 '+s.rk)}${pillFor(s.pr===PR[0]?'p-bad':s.pr===PR[1]?'p-or':s.pr===PR[2]?'p-warn':'p-ok','🎯 '+s.pr)}</div>
+ <details class="explain" open><summary>📝 Governance Explanation</summary><div class="in"><div><p><b>Quality:</b> ${WHY_Q[s.rd]}</p><p><b>Risk:</b> ${WHY_R[s.rk]}</p><p><b>At Stake:</b> ${pl?pl[4]:'Operational quality risk requiring attention.'}</p><p><b>Regulatory exposure:</b> ${['signal_safety_alert','signal_overdue_signatures','signal_never_signed_crfs','signal_lab_data_gap'].includes(s.w)?'Yes':'No'}</p></div><div><p><b>Action:</b> ${pl?pl[1]:'—'}</p><p><b>Assigned To:</b> ${pl?pl[0]:'N/A'}</p><p><b>Timeline:</b> ${pl?pl[2]:'N/A'}</p><p><b>Escalation:</b> ${pl?pl[3]:'N/A'}</p><p><b>Impact:</b> Resolving the worst signal (${SIGN[s.w]||'None'}) would move this subject from '${s.pr}' status. DQI could improve by up to +${s.mr.toFixed(1)} points.</p></div></div></details>
+ <hr class="rule"><h2>🚨 Active Signals</h2>${sigs.length?`<div class="tbl"><table><thead><tr><th>Signal</th><th>Owner</th><th>Timeline</th></tr></thead><tbody>${sigs.map(g=>`<tr><td>${g===s.w?'⭐ ':''}${SIGN[g]}</td><td>${PLAN[g][0]}</td><td>${PLAN[g][2]}</td></tr>`).join('')}</tbody></table></div><p style="font-size:14px;color:#d5d9e0">⭐ worst signal (drives risk): ${s.stab||'—'} stability, ${s.sev||'—'} severity.</p>`:'<div class="okbox">✅ No active signals for this subject</div>'}
+ <hr class="rule"><h2>🔮 What-If Simulation</h2><p style="color:#d5d9e0;margin-top:0">Same rule as the repo's projection: resolving a fraction of this subject's issues recovers that share of its recoverable DQI, and risk drops one tier at 50% or more.</p>
+ <label class="f" for="wf">Fraction of issues resolved: <b id="wfv">50%</b></label><input type="range" id="wf" min="0" max="100" step="10" value="50"><div id="wfo" class="insight"></div>`;
+ plot('sg',[{type:'indicator',mode:'gauge+number',value:s.dqi,title:{text:'DQI Score'},gauge:{axis:{range:[0,100]},bar:{color:s.dqi>=90?'#28a745':s.dqi>=75?'#17a2b8':s.dqi>=50?'#ffc107':'#dc3545'},steps:[{range:[0,50],color:'#3b1e22'},{range:[50,75],color:'#3f3414'},{range:[75,100],color:'#173326'}]}}],{margin:{t:50,b:0}});
+ const upd=()=>{const f=Number(document.getElementById('wf').value)/100;document.getElementById('wfv').textContent=Math.round(f*100)+'%';
+  const nd=Math.min(100,s.dqi+s.mr*f),nrd=nd>=90?'Ready':nd>=75?'Stable':nd>=50?'At Risk':'Blocked',nrk=f>=.5?RK[Math.max(0,rkIdx-1)]:s.rk,np=PR[MATRIX[nrd][RK.indexOf(nrk)]];
+  document.getElementById('wfo').innerHTML=`DQI <b>${s.dqi}</b> → <b>${nd.toFixed(1)}</b> (${nrd}) · Risk <b>${s.rk}</b> → <b>${nrk}</b><br>Priority: ${tierPill(s.pr)} → ${tierPill(np)}`;};
+ document.getElementById('wf').oninput=upd;upd();
+ document.getElementById('sk').onchange=e=>{const v=e.target.value.trim();if(S.find(z=>z.k===v)){STATE.subject=v;render();}};
+};
+
+R.sae=()=>{const d=DOM.sae;return `<h1>🔴 SAE Tracker</h1><p class="lede">Browse all Serious Adverse Event discrepancy records across clinical trials</p><hr class="rule">
+ <div class="sec">📈 SAE Overview</div>${metrics([['Total Records',fmt(d.total)],['Studies',d.studies],['Sites',fmt(d.sites)],['Subjects',fmt(d.subjects)],['Avg per Subject',(d.total/d.subjects).toFixed(1)]])}
+ <hr class="rule"><div class="sec">📊 SAE Distribution</div><div class="grid2e"><div id="a1" class="chart"></div><div id="a2" class="chart"></div></div>
+ <div class="grid2e"><div id="a3" class="chart sm"></div><div id="a4" class="chart sm"></div></div>
+ <hr class="rule"><div class="sec">📋 SAE Records</div><p style="font-weight:600">Showing a 40-record sample of ${fmt(d.total)}</p>
+ <div class="tbl"><table><thead><tr><th>study_id</th><th>site_id</th><th>subject_id</th><th>sae_type</th><th>form_name</th><th>review_status</th><th>action_status</th><th>created_date</th></tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map(c=>`<td>${c==='None'||c==='nan'?'':c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;};
+R.sae.after=()=>{const d=DOM.sae,bs=Object.entries(d.by_study).sort((a,b)=>a[1]-b[1]);
+ plot('a1',[{type:'bar',orientation:'h',y:bs.map(x=>x[0]),x:bs.map(x=>x[1]),marker:{color:'#dc3545'},text:bs.map(x=>fmt(x[1])),textposition:'outside'}],{title:{text:'SAE Records by Study',font:{size:15}},xaxis:{title:{text:'Number of SAE Records'}},height:440});
+ plot('a2',[{type:'bar',x:d.top_sites.map(x=>x[0]),y:d.top_sites.map(x=>x[1]),marker:{color:'#dc3545'},text:d.top_sites.map(x=>x[1]),textposition:'outside'}],{title:{text:'Top 10 Sites by SAE Count',font:{size:15}},xaxis:{tickangle:45},yaxis:{title:{text:'SAE Records'}},height:440});
+ const rv=Object.entries(d.review),ty=Object.entries(d.types);
+ plot('a3',[{type:'pie',hole:.5,labels:rv.map(x=>x[0]),values:rv.map(x=>x[1])}],{title:{text:'Review status',font:{size:15}}});
+ plot('a4',[{type:'pie',hole:.5,labels:ty.map(x=>x[0]),values:ty.map(x=>x[1]),marker:{colors:['#0460a9','#dc3545','#ffc107']}}],{title:{text:'Discrepancy type (DM vs Safety)',font:{size:15}}});};
+
+R.queries=()=>{const q=DOM.q,tab=STATE.tab.queries||'q';return `<h1>📝 Query & Signature Monitor</h1><p class="lede">Track EDC quality metrics, open queries, and signature compliance</p><hr class="rule">
+ <div class="sec">📈 EDC Quality Overview</div>${metrics([['Subjects',fmt(q.subjects)],['Queries Opened',fmt(q.total)],['Open Queries',fmt(q.open)],['Signature Issues',fmt(q.sig)],['Subjects with open queries',fmt(P.issues.Queries?Object.values(q.by_study).length:0)+' studies']])}
+ <hr class="rule"><div class="tabs" role="tablist">${[['q','📝 Query Analysis'],['s','✍️ Signature Compliance'],['t','👥 Subject Details']].map(([k,t])=>`<button type="button" role="tab" data-tab="queries:${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;};
+R.queries.after=()=>{const q=DOM.q,tab=STATE.tab.queries||'q',b=document.getElementById('tabBody');
+ if(tab==='q'){b.innerHTML=`<h2>Query Metrics</h2><div class="grid2e"><div id="q1" class="chart"></div><div id="q2" class="chart"></div></div>`;
+  const ty=Object.entries(q.types).sort((a,b)=>b[1]-a[1]);plot('q1',[{type:'funnel',y:ty.map(x=>x[0].replace('_queries','').replace(/_/g,' ')),x:ty.map(x=>x[1]),marker:{color:['#0460a9','#17a2b8','#28a745','#ffc107','#fd7e14','#6f42c1','#dc3545']}}],{title:{text:'Queries by originating team',font:{size:15}}});
+  const bs=Object.entries(q.by_study).sort((a,b)=>a[1]-b[1]);plot('q2',[{type:'bar',orientation:'h',y:bs.map(x=>x[0]),x:bs.map(x=>x[1]),marker:{color:'#ffc107'},text:bs.map(x=>fmt(x[1])),textposition:'outside'}],{title:{text:'Open Queries by Study',font:{size:15}},xaxis:{title:{text:'Open Queries'}},height:460});}
+ else if(tab==='s'){b.innerHTML=`<h2>Signature Compliance</h2><div id="q3" class="chart"></div>`;const sp=Object.entries(q.sigparts);plot('q3',[{type:'bar',x:sp.map(x=>x[0].replace('crfs_','CRFs ').replace(/_/g,' ')),y:sp.map(x=>x[1]),marker:{color:['#ffc107','#fd7e14','#dc3545','#6f42c1','#dc3545']},text:sp.map(x=>fmt(x[1])),textposition:'outside'}],{title:{text:'Signature issue breakdown',font:{size:15}}});}
+ else b.innerHTML=`<h3>Top Subjects with Open Queries</h3><div class="tbl"><table><thead><tr><th>study_id</th><th>site_id</th><th>subject</th><th>open_queries</th><th>total_queries</th><th>signature_issues</th></tr></thead><tbody>${q.top.map(r=>`<tr class="click" data-go="subject" data-p="${r[2]}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td></tr>`).join('')}</tbody></table></div>`;};
+
+R.gaps=()=>{const g=DOM.gaps,tab=STATE.tab.gaps||'pages';return `<h1>📄 Data Gaps Explorer</h1><p class="lede">Explore missing pages, visits, lab data issues, and EDRR reconciliation records</p><hr class="rule">
+ <div class="sec">📈 Data Gaps Overview</div>${metrics([['📄 Missing Pages',fmt(g.pages)],['📅 Visit Issues',fmt(g.visits)],['🧪 Lab Issues',fmt(g.lab)],['🔄 EDRR Records',fmt(g.edrr)]])}
+ <div class="note">💡 <b>AI Agent</b> — in the original, Gemini triages which data gaps deserve a formal issue. Off in this web rebuild.</div>
+ <hr class="rule"><div class="tabs" role="tablist">${[['pages','📄 Missing Pages'],['visits','📅 Visit Issues'],['lab','🧪 Lab Issues'],['edrr','🔄 EDRR']].map(([k,t])=>`<button type="button" role="tab" data-tab="gaps:${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;};
+R.gaps.after=()=>{const g=DOM.gaps,tab=STATE.tab.gaps||'pages',b=document.getElementById('tabBody');const map={pages:['Missing CRF Pages',g.pages_by,'#ffc107'],visits:['Missing Visits',g.visits_by,'#fd7e14'],lab:['Lab Data Issues',g.lab_by,'#17a2b8'],edrr:['EDRR Reconciliation',g.edrr_by,'#6f42c1']}[tab];
+ const e=Object.entries(map[1]).sort((a,b)=>a[1]-b[1]);b.innerHTML=`<h2>${map[0]}</h2><div id="gp" class="chart"></div>${tab==='visits'?`<h3>Longest-outstanding visits</h3><div class="tbl"><table><thead><tr><th>study_id</th><th>site_id</th><th>subject_id</th><th>visit</th><th>days outstanding</th></tr></thead><tbody>${g.visits_rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+ plot('gp',[{type:'bar',orientation:'h',y:e.map(x=>x[0]),x:e.map(x=>x[1]),marker:{color:map[2]},text:e.map(x=>fmt(x[1])),textposition:'outside'}],{title:{text:map[0]+' by Study',font:{size:15}},height:Math.max(320,e.length*22)});};
+
+R.coding=()=>{const c=DOM.cod;return `<h1>💊 Coding Backlog</h1><p class="lede">Browse MedDRA and WHODrug uncoded terms requiring medical coding</p><hr class="rule">
+ <div class="sec">📈 Coding Overview</div>${metrics([['Total Records',fmt(c.total)],['Studies',c.studies],['Subjects Affected',fmt(c.subjects)],['MedDRA Terms',fmt(c.dict.MedDRA||0)],['WHODrug Terms',fmt(c.dict.WHODrug||c.dict.WHODD||0)]])}
+ <hr class="rule"><h2>Coding Records (Silver Layer)</h2><div class="grid2e"><div id="k1" class="chart"></div><div id="k2" class="chart"></div></div><div id="k3" class="chart sm"></div>`;};
+R.coding.after=()=>{const c=DOM.cod,u=Object.entries(c.uncoded_by).sort((a,b)=>a[1]-b[1]);
+ plot('k1',[{type:'bar',orientation:'h',y:u.map(x=>x[0]),x:u.map(x=>x[1]),marker:{color:'#17a2b8'},text:u.map(x=>fmt(x[1])),textposition:'outside'}],{title:{text:'Uncoded Terms by Study',font:{size:15}},height:440});
+ plot('k2',[{type:'bar',x:c.top_sites.map(x=>x[0]),y:c.top_sites.map(x=>x[1]),marker:{color:'#0460a9'}}],{title:{text:'Top 10 Sites by Uncoded Terms',font:{size:15}},xaxis:{tickangle:45},height:440});
+ const keys=Object.keys(c.status),dicts=[...new Set(keys.map(k=>k.split('|')[0]))],sts=[...new Set(keys.map(k=>k.split('|')[1]))];
+ plot('k3',sts.map((s,i)=>({type:'bar',name:s,x:dicts,y:dicts.map(d=>c.status[d+'|'+s]||0),marker:{color:['#28a745','#ffc107','#dc3545','#17a2b8'][i%4]}})),{barmode:'stack',title:{text:'Coding status by dictionary',font:{size:15}}});};
+
+R.ai=()=>`<h1>🤖 AI Assistant</h1><p class="lede">Ask questions about your clinical trial data in natural language</p><hr class="rule">
+ <div class="note">In the original app, Gemini 2.5 Flash answers from a context built over the gold layer. This web rebuild has no LLM, so it answers a fixed set of question types straight from the same data.</div>
+ <div class="chips">${['Which study has the most Immediate Action subjects?','What is the most common signal?','How many subjects are flagged?','Summarise Study_21','Which role has the biggest workload?'].map(q=>`<button type="button" class="sbtn" data-ask="${q}">${q}</button>`).join('')}</div>
+ <form id="askF" style="display:flex;gap:8px;margin:10px 0"><label for="askI" style="position:absolute;left:-9999px">Question</label><input type="text" id="askI" placeholder="Ask about studies, signals, priorities…"><button class="sbtn primary" type="submit">Ask</button></form><div class="chat" id="chat"></div>`;
+function answer(q){const s=q.toLowerCase();
+ if(/most immediate|most iar|worst study|which study/.test(s)){const t=P.studies.slice().sort((a,b)=>b.pr[0]-a.pr[0]).slice(0,3);return `<b>${t[0].id}</b> has the most Immediate Action subjects (${fmt(t[0].pr[0])}), followed by ${t[1].id} (${fmt(t[1].pr[0])}) and ${t[2].id} (${fmt(t[2].pr[0])}).`;}
+ if(/common signal|top signal|signal/.test(s)){const e=Object.entries(P.sigdist);return `The most common signal is <b>${SIGN[e[0][0]]}</b> with ${fmt(e[0][1])} instances, then ${SIGN[e[1][0]]} (${fmt(e[1][1])}) and ${SIGN[e[2][0]]} (${fmt(e[2][1])}).`;}
+ if(/flagged|how many/.test(s))return `<b>${fmt(P.kpi.flagged)}</b> of ${fmt(P.kpi.subjects)} subjects (${(P.kpi.flagged/P.kpi.subjects*100).toFixed(1)}%) have at least one active signal; ${fmt(P.kpi.iar)} need action within 24 hours.`;
+ const m=s.match(/study[_ ]?(\d+)/);if(m){const st=P.studies.find(x=>x.id==='Study_'+m[1]);if(st)return `<b>${st.id}</b>: ${fmt(st.subj)} subjects at ${fmt(st.sites)} sites, average DQI ${st.dqi}. ${fmt(st.pr[0])} Immediate Action, ${fmt(st.pr[1])} Proactive, ${fmt(st.pr[2])} Watchlist. ${fmt(st.safety)} subjects carry a safety alert and there are ${fmt(st.open)} open queries. <button type="button" class="sbtn" data-go="study" data-p="${st.id}">Open the study →</button>`;}
+ if(/role|workload|team/.test(s)){const r=Object.entries(P.roles).filter(x=>x[0]!=='N/A');return `By assigned owner: ${r.map(([k,v])=>`<b>${k}</b> ${fmt(v)}`).join(', ')} subjects.`;}
+ return 'I can answer questions about studies (e.g. "Summarise Study_4"), signals, flagged subjects, Immediate Action counts and role workloads in this web version.';}
+R.ai.after=()=>{const ch=document.getElementById('chat');const ask=q=>{ch.insertAdjacentHTML('beforeend',`<div class="msg u">${q.replace(/</g,'&lt;')}</div><div class="msg a">${answer(q)}</div>`);};
+ document.getElementById('askF').onsubmit=e=>{e.preventDefault();const v=document.getElementById('askI').value.trim();if(v){ask(v);document.getElementById('askI').value='';}};
+ document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>ask(b.dataset.ask));};
+
+let ACK={};
+R.issues=()=>{const now=Date.now();const I=ISS.map(r=>({id:r[0],sub:r[1],st:r[2],si:r[3],sig:r[4],sev:r[5],status:r[6],to:r[7],pr:r[8],sla:r[9],dl:Date.parse(String(r[10]).replace(' ','T')),ack:(r[11]&&r[11]!=='None'&&r[11]!=='NaT')||ACK[r[0]]}));
+ const f=STATE.f||{};const L=I.filter(x=>(!f.sev||x.sev===f.sev)&&(!f.to||x.to===f.to)&&(!f.st||x.st===f.st)&&(!f.pr||x.pr===f.pr));
+ const opt=(k,vals,lab)=>`<div><label class="f" for="f-${k}">${lab}</label><select id="f-${k}" data-f="${k}"><option value="">All</option>${[...new Set(vals)].sort().map(v=>`<option ${f[k]===v?'selected':''}>${v}</option>`).join('')}</select></div>`;
+ const br=I.filter(x=>x.dl<now&&x.status!=='Resolved').length,pg=STATE.page||0;
+ return `<h1>📋 Issue Tracker</h1><p class="lede">Track and manage data quality issues across all studies</p>
+ ${metrics([['Total Issues',fmt(I.length)],['Open / In Progress',fmt(I.filter(x=>x.status!=='Resolved').length)],['Resolved',fmt(I.filter(x=>x.status==='Resolved').length)],['Unacknowledged',fmt(I.filter(x=>!x.ack).length)],['SLA Breached',fmt(br)],['Immediate Action',fmt(I.filter(x=>x.pr===PR[0]).length)]])}
+ <hr class="rule"><div class="sec">🔍 Filter Issues</div><div class="filters">${opt('sev',I.map(x=>x.sev),'Severity')}${opt('to',I.map(x=>x.to),'Assigned To')}${opt('st',I.map(x=>x.st),'Study')}${opt('pr',I.map(x=>x.pr),'Intervention Priority')}</div>
+ <hr class="rule"><div class="sec">📊 Issues (${fmt(L.length)})</div><p style="color:#d5d9e0;font-size:14px">Showing ${Math.min(L.length,pg*15+1)}–${Math.min(L.length,pg*15+15)} of ${fmt(L.length)} · <button type="button" class="sbtn" data-pg="-1">← Prev</button> <button type="button" class="sbtn" data-pg="1">Next →</button></p>
+ ${L.slice(pg*15,pg*15+15).map(x=>{const over=(now-x.dl)/36e5;return `<details class="iss"><summary>${x.pr===PR[0]?'🔴':x.pr===PR[1]?'🟠':'🟡'} ${x.ack?'✅':'📩'} <b>${x.id}</b> | Subject: ${x.sub} | ${SIGN[x.sig]||x.sig} | ${x.pr} | ⏱ ${x.status==='Resolved'?'Resolved':over>0?`Breached (Overdue ${fmt(Math.round(over))}h)`:`${Math.round(-over)}h left`}</summary><div class="in"><div><b>Study / Site:</b> ${x.st} / ${x.si}</div><div><b>Severity:</b> ${x.sev}</div><div><b>Assigned to:</b> ${x.to}</div><div><b>SLA:</b> ${x.sla}h</div><div><b>Status:</b> ${x.status}</div><div><b>Acknowledged:</b> ${x.ack?'Yes':'No'} ${x.ack?'':`<button type="button" class="sbtn" data-ack="${x.id}">Acknowledge</button>`}</div><div><button type="button" class="sbtn" data-go="subject" data-p="${x.sub}">View Subject 360° →</button></div></div></details>`;}).join('')}
+ <p style="color:#8b93a1;font-size:13px">Acknowledgements here stay in this browser only.</p>`;};
+R.issues.after=()=>{document.querySelectorAll('[data-f]').forEach(s=>s.onchange=e=>{STATE.f=Object.assign({},STATE.f,{[e.target.dataset.f]:e.target.value});STATE.page=0;render();});};
+
+R.signals=()=>{const tab=STATE.tab.signals||'exec',d=P.decisions;return `<h1>Signal Intelligence Dashboard</h1><p style="margin:0 0 6px">Transform signals into actionable insights with stability analysis, risk context, and impact simulation.</p>
+ <div class="tabs" role="tablist">${[['exec','Executive View'],['CRA','CRA Action Queue'],['Data Management','Data Manager Queue'],['Study Lead','Study Lead View'],['Safety Team','Safety Team Queue']].map(([k,t])=>`<button type="button" role="tab" data-tab="signals:${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;};
+R.signals.after=()=>{const tab=STATE.tab.signals||'exec',b=document.getElementById('tabBody'),d=P.decisions;
+ const tbl=rows=>`<div class="tbl"><table><thead><tr><th>Study</th><th>Site</th><th>Subject</th><th>Signal Type</th><th>Stability</th><th>Severity</th><th>Days Active</th><th>Decision</th><th>Timeline</th></tr></thead><tbody>${rows.map(r=>`<tr class="click" data-go="subject" data-p="${r.k}"><td>${r.st}</td><td>${r.si}</td><td>${r.k}</td><td>${SIGN[r.sig]}</td><td>${r.stab}</td><td>${r.sev}</td><td class="n">${r.days}</td><td>${r.dec}</td><td>${r.time}</td></tr>`).join('')}</tbody></table></div>`;
+ if(tab==='exec'){b.innerHTML=`<h2>Portfolio Signal Intelligence Overview</h2><div class="grid4"><div class="kcard k-bad"><div class="v">${fmt(d['Act Now'])}</div><div class="l">Act Now</div></div><div class="kcard k-warn"><div class="v">${fmt(d.Prepare)}</div><div class="l">Prepare</div></div><div class="kcard k-info"><div class="v">${fmt(d.Monitor)}</div><div class="l">Monitor</div></div><div class="kcard k-ok"><div class="v">+${P.avg_gain}</div><div class="l">Avg DQI Gain</div></div></div>
+  <hr class="rule"><div class="grid2e"><div><h2>Decision Distribution</h2><div id="i1" class="chart"></div></div><div><h2>Signal Stability by Type</h2><div id="i2" class="chart"></div></div><div><h2>Severity by Study</h2><div id="i3" class="chart"></div></div><div><h2>Top DQI Improvement Opportunities</h2><div id="i4" class="chart"></div></div></div>
+  <hr class="rule"><h2>Priority Actions Required</h2>${tbl(P.actions.slice(0,25))}`;
+  plot('i1',[{type:'pie',hole:.5,labels:['Monitor','Act Now','Prepare'],values:[d.Monitor,d['Act Now'],d.Prepare],marker:{colors:['#17a2b8','#dc3545','#ffc107']}}]);
+  const types=[...new Set(Object.keys(P.stab).map(k=>k.split('|')[0]))];
+  plot('i2',['Chronic','Emerging','Persistent'].map((s,i)=>({type:'bar',name:s,x:types.map(t=>SIGN[t]),y:types.map(t=>P.stab[t+'|'+s]||0),marker:{color:['#dc3545','#17a2b8','#ffc107'][i]}})),{barmode:'group',xaxis:{tickangle:40},yaxis:{title:{text:'Count'}},legend:{title:{text:'Stability'}}});
+  const studies=sortStudies([...new Set(Object.keys(P.sevstudy).map(k=>k.split('|')[0]))]),sev=['Low','Medium','High','Critical'];
+  plot('i3',[{type:'heatmap',x:sev,y:studies,z:studies.map(s=>sev.map(v=>P.sevstudy[s+'|'+v]||0)),colorscale:[[0,'#28a745'],[.5,'#ffc107'],[1,'#dc3545']],colorbar:{title:{text:'Signals'}}}],{height:460,xaxis:{title:{text:'Severity'}}});
+  const o=P.opps.slice().reverse();plot('i4',[{type:'bar',orientation:'h',name:'Current DQI',y:o.map(x=>x.k),x:o.map(x=>x.cur),marker:{color:'#6c757d'}},{type:'bar',orientation:'h',name:'Projected Improvement',y:o.map(x=>x.k),x:o.map(x=>x.proj-x.cur),marker:{color:'#28a745'}}],{barmode:'stack',xaxis:{title:{text:'DQI Score'}},height:460});}
+ else{const rows=P.roleq[tab]||[];b.innerHTML=`<h2>${tab} queue</h2><p style="color:#d5d9e0">Act Now and Prepare signals owned by ${tab}, longest-active first.</p>${rows.length?tbl(rows):'<div class="okbox">✅ Nothing in this queue.</div>'}`;}};
+
+R.priority=()=>{const c=P.prc,tab=STATE.tab.priority||'exec';return `<h1>🎯 Intervention Priority Engine</h1><p style="color:#d5d9e0;font-size:14px;margin:0 0 14px">2-axis governance: Data Readiness × Risk Level → Deterministic Intervention Priority</p>
+ ${metrics([['Total Subjects',fmt(P.kpi.subjects)],['🔴 Immediate Action',fmt(c[PR[0]]),`↑ ${(c[PR[0]]/P.kpi.subjects*100).toFixed(1)}%`,'bad'],['🟠 Proactive Correction',fmt(c[PR[1]]),`↑ ${(c[PR[1]]/P.kpi.subjects*100).toFixed(1)}%`,'off'],['🟡 Watchlist',fmt(c[PR[2]])],['🟢 Routine Monitoring',fmt(c[PR[3]])]])}
+ <hr class="rule"><div class="tabs" role="tablist">${[['exec','👔 Executive View'],['cra','🧑‍⚕️ CRA View'],['dm','📊 Data Manager View']].map(([k,t])=>`<button type="button" role="tab" data-tab="priority:${k}" aria-selected="${tab===k}">${t}</button>`).join('')}</div><div id="tabBody"></div>`;};
+R.priority.after=async()=>{const tab=STATE.tab.priority||'exec',b=document.getElementById('tabBody');
+ if(tab==='exec'){b.innerHTML=`<div class="grid2e"><div><h2>Portfolio Heatmap — Study × Intervention Priority</h2><div id="h1" class="chart lg"></div></div><div><h2>Priority Distribution</h2><div id="h2" class="chart"></div><div class="insight">📈 <b>If all Immediate Action subjects resolved (50%):</b><ul><li>Average DQI improvement: <b>+${P.whatif.avg}</b> points</li><li>Total portfolio DQI lift: <b>+${fmt(P.whatif.total)}</b> points</li></ul></div><h2>Readiness × Risk matrix</h2><div id="h5" class="chart sm"></div></div></div>
+  <hr class="rule"><h2>Quality × Risk Quadrant</h2><div id="h3" class="chart"></div><p style="color:#8b93a1;font-size:13px">A stratified sample of subjects (every tier represented); the full run has ${fmt(P.kpi.subjects)}.</p>
+  <h2>Top 10 Highest-Priority Subjects</h2><div class="tbl"><table><thead><tr><th>Subject</th><th>Study</th><th>Site</th><th>Readiness</th><th>Risk</th><th>Priority</th><th>DQI</th><th>Worst signal</th></tr></thead><tbody>${P.top10.map(r=>`<tr class="click" data-go="subject" data-p="${r.k}"><td>${r.k}</td><td>${r.st}</td><td>${r.si}</td><td>${r.rd}</td><td>${r.rk}</td><td>${r.pr}</td><td class="n">${r.dqi}</td><td>${SIGN[r.w]||r.w}</td></tr>`).join('')}</tbody></table></div>`;
+  const st=sortStudies(Object.keys(P.heat)).reverse();plot('h1',[{type:'heatmap',x:PR,y:st,z:st.map(s=>P.heat[s]),text:st.map(s=>P.heat[s].map(String)),texttemplate:'%{text}',colorscale:[[0,'#1E2530'],[.25,'#5c4a12'],[.6,'#ffc107'],[.8,'#fd7e14'],[1,'#dc3545']],colorbar:{thickness:14}}],{height:720,xaxis:{tickangle:30}});
+  plot('h2',[{type:'pie',hole:.5,labels:PR,values:PR.map(p=>P.prc[p]),marker:{colors:PR.map(p=>PCOL[p])},sort:false}],{legend:{orientation:'h',y:-0.1}});
+  plot('h5',[{type:'heatmap',x:RK,y:RD.slice().reverse(),z:RD.slice().reverse().map(r=>RK.map(k=>3-MATRIX[r][RK.indexOf(k)])),text:RD.slice().reverse().map(r=>RK.map(k=>fmt(P.cells[r+'|'+k]||0)+'<br>'+PR[MATRIX[r][RK.indexOf(k)]].split(' ')[0])),texttemplate:'%{text}',colorscale:[[0,'#1f5130'],[.33,'#5c4a12'],[.66,'#a8530f'],[1,'#dc3545']],showscale:false,zmin:0,zmax:3,hovertemplate:'%{y} × %{x}<extra></extra>'}],{height:300,xaxis:{title:{text:'Risk level'}},yaxis:{title:{text:'Data readiness'}}});
+  const groups=PR.map(p=>({type:'scatter',mode:'markers',name:p,x:P.quad.filter(q=>q[2]===p).map(q=>q[0]),y:P.quad.filter(q=>q[2]===p).map(q=>RK.indexOf(q[1])+(Math.sin(q[0]*7.3)*0.12)),marker:{color:PCOL[p],size:6,opacity:.75}}));
+  plot('h3',groups,{xaxis:{title:{text:'DQI Score (Quality →)'},range:[0,102]},yaxis:{title:{text:'Risk Level →'},tickvals:[0,1,2,3],ticktext:RK},shapes:[{type:'line',x0:75,x1:75,y0:-.5,y1:3.5,line:{dash:'dash',color:'#888'}},{type:'line',x0:0,x1:102,y0:1.5,y1:1.5,line:{dash:'dash',color:'#888'}}],height:420,legend:{title:{text:'Intervention Priority'}}});}
+ else{const S=await loadSubjects();const role=tab==='cra'?'CRA':'Data Management';const mine=S.filter(s=>s.w&&PLAN[s.w][0]===role);
+  b.innerHTML=`<h2>${role} view: ${fmt(mine.length)} subjects owned</h2><label class="f" for="fr">What-if: fraction of issues resolved <b id="frv">50%</b></label><input type="range" id="fr" min="0" max="100" step="10" value="50"><div id="fro" class="insight"></div>${subjTable(mine.sort((a,b)=>PR.indexOf(a.pr)-PR.indexOf(b.pr)||a.dqi-b.dqi).slice(0,40))}`;
+  const upd=()=>{const f=Number(document.getElementById('fr').value)/100;document.getElementById('frv').textContent=Math.round(f*100)+'%';
+   const before=mine.filter(s=>s.pr===PR[0]).length;const after=mine.filter(s=>{const nd=Math.min(100,s.dqi+s.mr*f),nrd=nd>=90?'Ready':nd>=75?'Stable':nd>=50?'At Risk':'Blocked',nrk=f>=.5?RK[Math.max(0,RK.indexOf(s.rk)-1)]:s.rk;return PR[MATRIX[nrd][RK.indexOf(nrk)]]===PR[0];}).length;
+   document.getElementById('fro').innerHTML=`Immediate Action subjects for ${role}: <b>${fmt(before)}</b> → <b>${fmt(after)}</b> (${before?Math.round((before-after)/before*100):0}% fewer)`;};
+  document.getElementById('fr').oninput=upd;upd();}};
+
+/* ================= router ================= */
+function navHTML(cur){return PAGES.map(([id,e,n])=>`<a href="#${id}" ${id===cur?'aria-current="page"':''}>${e} ${n}</a>`).join('');}
+async function render(){
+ const h=location.hash.slice(1)||'command-center';let id=PAGES.find(p=>h===p[0]);id=id?id[0]:'command-center';
+ document.getElementById('nav').innerHTML=navHTML(id);
+ const m=document.getElementById('main');m.innerHTML=R[id]()+'<p class="foot">NEST 2.0 — Clinical Trial Data Intelligence Platform | Novartis NEST 2.0 · web rebuild for Swarnim Jain\'s portfolio</p>';
+ if(R[id].after)await R[id].after();
+ document.getElementById('side').classList.remove('open');
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-tab],[data-ack],[data-pg]');if(!t)return;
+ if(t.dataset.go){e.preventDefault();go(t.dataset.go,t.dataset.p);window.scrollTo(0,0);}
+ else if(t.dataset.tab){const [pg,k]=t.dataset.tab.split(':');STATE.tab[pg]=k;render();}
+ else if(t.dataset.ack){ACK[t.dataset.ack]=true;render();}
+ else if(t.dataset.pg){STATE.page=Math.max(0,(STATE.page||0)+Number(t.dataset.pg));render();}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest('tr[data-go]');if(t){go(t.dataset.go,t.dataset.p);}}});
+document.getElementById('menuBtn').onclick=()=>{const s=document.getElementById('side');s.classList.toggle('open');document.getElementById('menuBtn').setAttribute('aria-expanded',String(s.classList.contains('open')));};
+window.addEventListener('hashchange',()=>{render();});
+(async()=>{try{const [a,b,c,d]=await Promise.all(['portfolio','sites','domains','issues'].map(f=>fetch(`data/${f}.json`).then(r=>r.json())));P=a;SITES=b;DOM=c;ISS=d;render();}
+ catch(err){console.error(err);document.getElementById('main').innerHTML='<div class="note">The dashboard data could not load. Refresh the page to try again.</div>';}})();
+}
+</script>
+</body>
+</html>

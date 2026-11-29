@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Decision Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm banking workspace; numbers first, every number sourced.
+   IDEA: a decision desk in three panes: ask, decide, act, left to right like the decision itself.
+   PICTURE: the working studio: question rail, live workspace of instruments, an action rail that ends at consent.
+   COLOUR and TYPE: white panes on steel, black ink, one red for "your money moves here"; Inter Tight + Inter.
+   LAYOUT: 3 columns that scroll independently on desktop; stacked in order on tablets and phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#15181b);--ink:light-dark(#000,#f1f3f4);--soft:light-dark(#525b61,#a7b0b6);
+ --steel:light-dark(#dfe4e8,#252b30);--steel2:light-dark(#f1f3f5,#1c2024);--line:light-dark(#c9d0d5,#3a4248);
+ --red:#e8251a;--redsoft:light-dark(#fde4e2,#4b1e1b);--ok:light-dark(#1d6b3f,#6fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--steel2);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;margin:0;line-height:1.15}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.top{background:var(--bg);border-bottom:1px solid var(--line);flex:none}
+.top .in{padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.back{font-size:14px;text-decoration:none;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);white-space:nowrap}
+.back:hover{border-color:var(--ink)}
+.brand{font:700 18px "Inter Tight",Inter,sans-serif;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--ink);display:inline-block;position:relative;flex:none}
+.brand i::after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:4px;background:var(--red);border-radius:2px}
+.brand small{font:500 13px Inter,sans-serif;color:var(--soft)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;background:transparent;min-height:40px;padding:0 12px;cursor:pointer;font-size:14px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,350px)}
+.pane{overflow:auto;padding:16px;border-right:1px solid var(--line)}
+.pane:last-child{border-right:0}
+.pane.side{background:var(--bg)}
+.ph{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ph b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 13px Inter,sans-serif;flex:none}
+.ph h2{font-size:17px}
+.ph span{font-size:13px;color:var(--soft);margin-left:auto}
+#q{width:100%;min-height:96px;resize:vertical;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);line-height:1.4}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wide{width:100%}
+.lbl{font-size:13px;color:var(--soft);margin:18px 0 8px}
+.sugs{display:grid;gap:8px}
+.sug{min-height:44px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--steel2);cursor:pointer;font-size:14px;text-align:left}
+.sug[aria-pressed=true]{border-color:var(--red);background:var(--redsoft)}
+.sug.warn{border-style:dashed}
+.understood{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.understood .k{color:var(--soft);width:100%}
+.pill{padding:4px 10px;border-radius:999px;background:var(--steel);white-space:nowrap}
+.pill.red{background:var(--redsoft)}
+.fallback{padding:12px 14px;border-radius:10px;background:var(--redsoft);font-size:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:18px}.card h3{font-size:16px}
+.sub{color:var(--soft);font-size:13.5px;margin:4px 0 12px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.alloc{display:grid;gap:12px;margin-top:6px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.arow label{font-weight:500}
+.arow output{font:600 16px "Inter Tight",Inter,sans-serif;white-space:nowrap;text-align:right}
+.arow small{grid-column:1/-1;color:var(--soft);font-size:12.5px}
+.arow input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--red);height:28px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.left{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;background:var(--steel2);font-weight:600;margin-top:12px}
+.left.bad{background:var(--redsoft)}
+.why{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.why li{padding-left:18px;position:relative}
+.why li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.opt .seg button{min-height:36px;font-size:13px}
+.num{width:5.2em;min-height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
+.kpis{display:grid;gap:8px}
+.kpi{background:var(--steel2);border-radius:10px;padding:12px 14px}
+.kpi .v{font:700 24px/1.1 "Inter Tight",Inter,sans-serif;white-space:nowrap}
+.kpi .l{font-size:13px;color:var(--soft);margin-top:4px}
+.src{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:5px;background:var(--steel);color:var(--soft);margin-top:6px;white-space:nowrap}
+.src.as{background:var(--redsoft);color:var(--ink)}
+.rows{display:grid;gap:8px}
+.drow{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.track{height:16px;border-radius:5px;background:var(--steel);position:relative;overflow:hidden}
+.track i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:5px}
+.track b{position:absolute;inset:0 auto 0 0;background:var(--soft);opacity:.45;border-radius:5px}
+.meter{position:relative;height:20px;border-radius:6px;background:var(--steel);margin:8px 0 22px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.meter .tgt{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.meter .tgt span{position:absolute;top:26px;transform:translateX(-50%);font-size:12px;white-space:nowrap;color:var(--soft)}
+svg text{font-family:Inter,sans-serif}
+.fig svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--soft);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+dl.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:0;font-size:14px;padding:12px;border-radius:10px;background:var(--steel2)}
+dl.sum dt{color:var(--soft)}dl.sum dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+dl.sum .tot{border-top:1px solid var(--line);padding-top:6px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin:14px 0}
+.consent input{width:20px;height:20px;accent-color:var(--red);flex:none;margin-top:1px}
+.stack{display:grid;gap:8px;margin-top:4px}
+.status{padding:12px;border-radius:10px;background:var(--steel2);font-size:14px;margin-top:12px;border-left:4px solid var(--ink)}
+.empty{color:var(--soft);font-size:14px;padding:12px;border:1.5px dashed var(--line);border-radius:10px}
+.foot{font-size:12px;color:var(--soft);margin-top:18px}
+@media(max-width:1100px){
+ body{display:block;height:auto}
+ .app{display:block}
+ .pane{overflow:visible;border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.drow{grid-template-columns:minmax(0,1fr) auto}.drow .track{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){#decide>*{animation:rise .3s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="back" href="../work/axis/index.html">← Case study</a>
+ <div class="brand"><i aria-hidden="true"></i>Decision Studio <small>Internet Banking concept</small></div>
+ <div class="seg" role="group" aria-label="Customer" id="personaSeg"></div>
+ <div class="seg" role="group" aria-label="Layout"><button type="button" id="mFixed" aria-pressed="false">Fixed layout</button><button type="button" id="mQuery" aria-pressed="true">Query-led</button></div>
+</div></header>
+
+<main class="app">
+ <section class="pane side" aria-labelledby="h-ask">
+  <div class="ph"><b>1</b><h2 id="h-ask">Ask</h2><span>in plain English or Hinglish</span></div>
+  <form id="qForm"><label for="q" style="position:absolute;left:-9999px">Ask about a money decision</label>
+   <textarea id="q" placeholder="e.g. I got a ₹6 lakh bonus. Clear my card, prepay the home loan or invest?"></textarea>
+   <button class="btn wide" type="submit" style="margin-top:8px">Ask</button></form>
+  <div class="lbl">Try one of these</div>
+  <div class="sugs" id="sugs"></div>
+  <div class="lbl">What the AI understood</div>
+  <div id="understood"></div>
+  <p class="foot">The AI only reads your question, pulls out any amount and picks which modules to open. It never calculates a number.</p>
+ </section>
+
+ <section class="pane" aria-labelledby="h-decide">
+  <div class="ph"><b>2</b><h2 id="h-decide">Decide</h2><span id="decideMeta"></span></div>
+  <div id="decide"></div>
+ </section>
+
+ <section class="pane side" aria-labelledby="h-act">
+  <div class="ph"><b>3</b><h2 id="h-act">Act</h2><span>in the same flow</span></div>
+  <div id="act"></div>
+  <p class="foot">A concept prototype rebuilt by Swarnim Jain from a design made during an Axis Bank internship. It isn't an Axis Bank product, the customers and numbers are illustrative, and no money moves.</p>
+ </section>
+</main>
+
+<script>
+{
+/* ---------- illustrative customers ---------- */
+const P={
+ meera:{name:'Meera, 41',tag:'Household CFO, Pune',savings:550000,expenses:70000,ret:9.5,H:10,prepayMode:'tenure',lump:600000,lumpWord:'bonus',
+  debts:[{id:'card',name:'Credit card',bal:62000,rate:42,min:.05,src:'card statement'},
+         {id:'pl',name:'Personal loan',bal:180000,rate:13.5,months:18,src:'loan account'},
+         {id:'home',name:'Home loan',bal:3800000,rate:8.6,months:168,src:'loan account'}],
+  port:{target:60,actual:71,value:650000},goal:{name:"Daughter's college",need:2500000,year:2034,corpus:400000,sip:15000}},
+ desh:{name:'Mr. Deshpande, 63',tag:'Retired teacher, Nagpur',savings:250000,expenses:32000,ret:7.2,H:5,prepayMode:'emi',lump:400000,lumpWord:'FD maturity',
+  debts:[{id:'home',name:'Home loan',bal:600000,rate:9.1,months:60,src:'loan account'}],
+  port:{target:20,actual:18,value:1800000},goal:{name:"Grandson's schooling",need:500000,year:2030,corpus:100000,sip:3000}}};
+const MODS={debt:'Debt overview',loan:'Loan prepayment',inv:'Invest vs prepay',stress:'Stress test',drift:'Portfolio drift',goal:'Goal planner'};
+const sugsFor=p=>[
+ p==='meera'?'I got a ₹6 lakh bonus. Clear my card, prepay the home loan or invest?':'My ₹4 lakh FD matured. Prepay the home loan or reinvest?',
+ 'If I prepay ₹3 lakh, when does my home loan end?',
+ 'How long could we manage if my income stopped?',
+ 'Is my portfolio drifting from my plan?',
+ p==='meera'?"Am I on track for my daughter's college?":"Am I on track for my grandson's schooling?",
+ 'Which stock should I buy with this money?'];
+
+let S={p:'meera',mode:'query',q:'',parsed:null,alloc:{},months:6,ret:9.5,prepayMode:'tenure',consent:false,status:''};
+
+/* ---------- maths: deterministic, no AI ---------- */
+const emi=(P0,r,n)=>{const i=r/1200;return n<=0?0:P0*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);};
+const monthsFor=(P0,r,E)=>{const i=r/1200;if(P0<=0)return 0;const x=1-P0*i/E;return x<=0?Infinity:Math.ceil(-Math.log(x)/Math.log(1+i));};
+function prepay(d,X,mode){
+ const E0=emi(d.bal,d.rate,d.months),n0=d.months,P1=Math.max(0,d.bal-X);
+ if(P1<=0)return {emi0:E0,emi1:0,n0,n1:0,saved:E0*n0-d.bal};
+ if(mode==='emi'){const E1=emi(P1,d.rate,n0);return {emi0:E0,emi1:E1,n0,n1:n0,saved:(E0*n0-d.bal)-(E1*n0-P1)};}
+ const n1=monthsFor(P1,d.rate,E0);return {emi0:E0,emi1:E0,n0,n1,saved:(E0*n0-d.bal)-(E0*n1-P1)};
+}
+function schedule(Pb,r,E,n){const i=r/1200,out=[];let b=Pb;for(let m=1;m<=n&&b>0;m++){b=b*(1+i)-E;if(m%12===0||b<=0)out.push(Math.max(0,b));}return out;}
+const inr=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const lakh=x=>Math.abs(x)>=100000?'₹'+(x/100000).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1')+'L':inr(x);
+const ym=m=>{const d=new Date(2026,10,1);d.setMonth(d.getMonth()+m);return d.toLocaleString('en-IN',{month:'short',year:'numeric'});};
+const dur=m=>{if(m===Infinity)return 'never';const y=Math.floor(m/12),r=m%12;return [y?`${y} yr${y>1?'s':''}`:'',r?`${r} mo`:''].filter(Boolean).join(' ')||'0 mo';};
+const homeDebt=()=>P[S.p].debts.find(d=>d.id==='home');
+const usedOf=(p,A)=>(A.buffer||0)+p.debts.reduce((s,d)=>s+(A[d.id]||0),0);
+function outflow(p,A){let o=p.expenses;p.debts.forEach(d=>{const X=A[d.id]||0;
+ if(d.id==='card')o+=Math.max(0,d.bal-X)*d.min;else if(d.id==='home')o+=prepay(d,X,S.prepayMode).emi1;else o+=d.bal-X>0?emi(d.bal,d.rate,d.months):0;});return o;}
+const runway=(p,A)=>(p.savings+(A.buffer||0)-(S.parsed&&S.parsed.intent==='prepay'?(A.home||0):0))/outflow(p,A);
+function sipNeeded(g){const r=S.ret/1200,n=(g.year-2026)*12,f=Math.pow(1+r,n);return Math.max(0,(g.need-g.corpus*f)/((f-1)/r));}
+function goalFV(g){const r=S.ret/1200,n=(g.year-2026)*12,f=Math.pow(1+r,n);return g.corpus*f+g.sip*((f-1)/r);}
+
+/* ---------- AI-layer stand-in: parse + route only ---------- */
+function parseAmount(t){const m=t.replace(/,/g,'').match(/(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*(lakh|lac|l\b|k\b|thousand|cr|crore)?/i);
+ if(!m)return null;let v=parseFloat(m[1]);const u=(m[2]||'').toLowerCase();
+ if(/^l/.test(u))v*=1e5;else if(/^k|thousand/.test(u))v*=1e3;else if(/^c/.test(u))v*=1e7;return v>=1000?v:null;}
+function route(t){
+ const s=t.toLowerCase(),amt=parseAmount(t);
+ if(/\b(stock|share|crypto|tip|which fund|bitcoin|ipo)\b/.test(s))return {intent:'none',msg:"This studio doesn't recommend individual stocks or funds. It only works with your own accounts and standard calculators, so it won't guess."};
+ if(/(bonus|matur|lump|windfall|got|received|extra|inherit|or invest|reinvest|clear my card)/.test(s))
+  return {intent:'lump',label:'Lump-sum decision',amt:amt||P[S.p].lump,amtSrc:amt?'from your question':'from your last credit',mods:['debt','loan','inv','stress']};
+ if(/(prepay|part[- ]?pay|foreclos|loan end|debt[- ]?free|tenure|emi)/.test(s))
+  return {intent:'prepay',label:'Loan prepayment',amt:amt||300000,amtSrc:amt?'from your question':'example amount',mods:['loan','debt']};
+ if(/(income stop|lose (my )?job|job loss|emergency|how long could|manage if|stress)/.test(s))return {intent:'stress',label:'Emergency runway',mods:['stress','debt']};
+ if(/(drift|rebalanc|portfolio|allocation|asset mix)/.test(s))return {intent:'drift',label:'Portfolio drift',mods:['drift','inv']};
+ if(/(goal|on track|save for|college|school|wedding|retire|education)/.test(s))return {intent:'goal',label:'Goal progress',mods:['goal','inv']};
+ return {intent:'none',msg:"I'm not sure which part of your finances that touches, so nothing is open. Try a bonus, a loan prepayment, an emergency fund, your portfolio or a goal."};
+}
+
+/* ---------- suggested split: deterministic rule ---------- */
+function suggest(p,amt){
+ const a={buffer:0};p.debts.forEach(d=>a[d.id]=0);let rem=amt;const why=[];
+ const take=(k,v)=>{v=Math.max(0,Math.min(v,rem));a[k]+=v;rem-=v;return v;};
+ p.debts.filter(d=>d.id!=='home'&&d.rate>S.ret).sort((x,y)=>y.rate-x.rate).forEach((d,i)=>{if(take(d.id,d.bal))why.push(`${i?'Then clear':'Clear'} the ${d.name.toLowerCase()}${i?'':' first'}: ${d.rate}% a year is a guaranteed return your expected ${S.ret}% can't match.`);});
+ const need=S.months*outflow(p,a)-p.savings;
+ if(need>0){take('buffer',Math.ceil(need/1000)*1000);why.push(`Top up savings to ${S.months} months of spending (${inr(S.months*outflow(p,a))}), so a job loss doesn't force new borrowing.`);}
+ else why.push(`Savings already cover ${S.months} months of spending, so no top-up is needed.`);
+ const h=p.debts.find(d=>d.id==='home');
+ if(rem>0&&h){const gap=h.rate-S.ret;
+  if(gap>=1){take('home',rem);why.push(`The home loan costs ${h.rate}%, more than your expected ${S.ret}% after tax, so prepaying wins, and it's guaranteed.`);}
+  else if(gap<=-1)why.push(`Your expected ${S.ret}% after tax beats the ${h.rate}% home loan, so invest the rest. The return isn't guaranteed; prepaying is.`);
+  else{take('home',Math.round(rem/2000)*1000);why.push(`${h.rate}% on the loan against an expected ${S.ret}% is a close call, so split it: half prepaid (guaranteed), half invested.`);}}
+ return {a,why};
+}
+
+/* ---------- modules (pane 2) ---------- */
+function modDebt(p){const A=S.alloc,ds=[...p.debts].sort((a,b)=>b.rate-a.rate),mx=Math.max(...ds.map(d=>d.bal));
+ return `<h3>Debt overview</h3><p class="sub">Highest rate first: the order to pay down.</p><div class="rows">${ds.map(d=>{const X=Math.min(A[d.id]||0,d.bal),w=Math.max(4,Math.sqrt(d.bal/mx)*100);
+  return `<div class="drow"><span>${d.name} · <b>${d.rate}%</b></span><div class="track" style="width:${w}%"><b style="width:100%"></b><i style="width:${X/d.bal*100}%"></i></div><span style="white-space:nowrap">${lakh(d.bal-X)} left</span></div>`;}).join('')}</div>
+  <div class="legend"><span style="--c:var(--red)">paid by this plan</span><span style="--c:color-mix(in srgb,var(--soft) 45%,transparent)">still owed</span></div><span class="src">from your loan and card accounts</span>`;}
+function modLoan(p,X){const h=homeDebt();if(!h)return `<h3>Loan prepayment</h3><p class="sub">No loans on this profile.</p>`;
+ const r=prepay(h,X,S.prepayMode),base=schedule(h.bal,h.rate,r.emi0,h.months),aft=schedule(Math.max(0,h.bal-X),h.rate,r.emi1,h.months);
+ const yrs=base.length,W=560,H=200,L=44,B=170,bw=(W-L-10)/yrs,mx=h.bal;let g='';
+ for(let y=0;y<yrs;y++){const x=L+y*bw,b0=base.at(y)||0,b1=aft.at(y)||0;
+  g+=`<rect x="${x+1}" y="${B-b0/mx*150}" width="${bw-2}" height="${b0/mx*150}" fill="var(--steel)"/><rect x="${x+bw*.25}" y="${B-b1/mx*150}" width="${bw*.5}" height="${b1/mx*150}" fill="var(--red)"/>`;
+  if(y%2===0||yrs<8)g+=`<text x="${x+bw/2}" y="${B+16}" font-size="12" text-anchor="middle" fill="var(--soft)">${2027+y}</text>`;}
+ g+=`<line x1="${L}" x2="${W-10}" y1="${B}" y2="${B}" stroke="var(--line)"/><text x="${L-6}" y="${B-146}" font-size="12" text-anchor="end" fill="var(--soft)">${lakh(mx)}</text><text x="${L-6}" y="${B}" font-size="12" text-anchor="end" fill="var(--soft)">0</text>`;
+ return `<h3>Amortisation ladder</h3><p class="sub">Home loan left at each year end, with ${X?`a ${inr(X)} prepayment`:'no prepayment'}.</p>
+  <div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Outstanding balance by year, before and after prepayment">${g}</svg></div>
+  <div class="legend"><span style="--c:var(--steel)">without prepaying</span><span style="--c:var(--red)">after prepaying</span></div>
+  <p style="font-size:14px;margin:10px 0 0">${!X?`Ends ${ym(r.n0)} on the current schedule.`:S.prepayMode==='tenure'?`Ends <b>${ym(r.n1)}</b> instead of ${ym(r.n0)}, saving <b>${inr(r.saved)}</b> in interest.`:`EMI falls to <b>${inr(r.emi1)}</b> from ${inr(r.emi0)}, saving <b>${inr(r.saved)}</b> in interest.`}</p>
+  <span class="src">${h.rate}% · ${h.months} months left · loan account</span>`;}
+function modInv(p,amt){const h=homeDebt();amt=Math.max(amt,100000);const vi=amt*Math.pow(1+S.ret/100,p.H),vp=h?amt*Math.pow(1+h.rate/100,p.H):0,mx=Math.max(vi,vp);
+ return `<h3>Invest vs prepay: ${inr(amt)} over ${p.H} years</h3><p class="sub">Prepaying earns the loan rate for certain; investing earns your assumption, maybe.</p>
+  <div class="rows">${h?`<div class="drow"><span>Prepay · ${h.rate}%</span><div class="track"><i style="width:${vp/mx*100}%;background:var(--ink)"></i></div><span>${lakh(vp)}</span></div>`:''}
+  <div class="drow"><span>Invest · ${S.ret}%</span><div class="track"><i style="width:${vi/mx*100}%"></i></div><span>${lakh(vi)}</span></div></div>
+  <p style="font-size:14px;margin:10px 0 0">${h?`Investing only wins if returns beat <b>${h.rate}% a year after tax</b>.`:'No loan to compare against.'}</p>
+  <span class="src">loan rate: account</span> <span class="src as">return: your assumption</span>`;}
+function modStress(p){const A=S.alloc,o0=outflow(p,{}),o1=outflow(p,A),m0=p.savings/o0,m1=runway(p,A),sc=12;
+ const bar=(m,c)=>`<div class="meter"><i style="width:${Math.min(100,m/sc*100)}%;background:${c}"></i><div class="tgt" style="left:${S.months/sc*100}%"><span>target ${S.months} mo</span></div></div>`;
+ return `<h3>Stress test: if income stopped</h3><p class="sub">Months your savings cover spending and EMIs.</p>
+  <div style="font-size:14px">Today: <b>${m0.toFixed(1)} months</b> (${inr(o0)}/mo out)</div>${bar(m0,'var(--soft)')}
+  <div style="font-size:14px">With this plan: <b>${m1.toFixed(1)} months</b> (${inr(o1)}/mo out)</div>${bar(m1,m1>=S.months-0.05?'var(--ok)':'var(--red)')}
+  <div class="opt"><span style="font-size:13.5px">Target</span><div class="seg" role="group" aria-label="Target months">${[3,6,9].map(m=>`<button type="button" data-mo="${m}" aria-pressed="${S.months===m}">${m} mo</button>`).join('')}</div></div>
+  <span class="src">savings account + 6 months of spending</span>`;}
+function modDrift(p){const t=p.port.target,a=p.port.actual,move=(a-t)/100*p.port.value;
+ const bar=(e,l)=>`<div class="drow"><span>${l}</span><div class="track"><i style="width:${e}%;background:var(--ink)"></i></div><span>${e}% equity</span></div>`;
+ return `<h3>Portfolio drift</h3><p class="sub">Your plan vs what you hold (${lakh(p.port.value)}).</p><div class="rows">${bar(t,'Plan')}${bar(a,'Actual')}</div>
+  <p style="font-size:14px;margin:10px 0 0">${Math.abs(a-t)<3?'Within 3 points of plan: <b>no action needed</b>.':`Equity is ${a>t?'over':'under'} plan by ${Math.abs(a-t)} points. Moving <b>${lakh(Math.abs(move))}</b> ${a>t?'from equity to debt':'into equity'} restores it.`}</p><span class="src">linked investments</span>`;}
+function modGoal(p){const g=p.goal,fv=goalFV(g),pct=Math.min(100,fv/g.need*100);
+ return `<h3>Goal planner: ${g.name}</h3><p class="sub">${inr(g.need)} needed by ${g.year}.</p><div class="meter" style="margin-bottom:10px"><i style="width:${pct}%;background:${pct>=100?'var(--ok)':'var(--red)'}"></i></div>
+  <p style="font-size:14px;margin:0">At ${inr(g.sip)}/month and ${S.ret}%, you reach <b>${lakh(fv)}</b>: ${pct>=100?'enough.':`${lakh(g.need-fv)} short.`}</p><span class="src">goal account</span> <span class="src as">return: your assumption</span>`;}
+
+/* ---------- pane 2 controls ---------- */
+const slider=(k,label,max,val,src)=>`<div class="arow"><label for="s-${k}">${label}</label><output id="o-${k}">${inr(val)}</output>
+ <input type="range" id="s-${k}" data-k="${k}" min="0" max="${Math.round(max)}" step="1000" value="${Math.round(val)}"><small>${src}</small></div>`;
+const retCtl=()=>`<div class="opt"><span style="font-size:13.5px">Expected return after tax</span><input class="num" type="number" id="ret" min="0" max="30" step="0.1" value="${S.ret}" aria-label="Expected return after tax, percent"><span style="font-size:13.5px">%</span><span class="src as" style="margin:0">your assumption</span></div>`;
+function splitCard(p,amt){const A=S.alloc,inv=amt-usedOf(p,A);
+ const rows=[...p.debts].sort((a,b)=>b.rate-a.rate).map(d=>slider(d.id,`${d.id==='home'?'Prepay':'Clear'} ${d.name.toLowerCase()} · ${d.rate}%`,Math.min(d.bal,amt),A[d.id]||0,`Balance ${inr(d.bal)} · ${d.src}`)).join('');
+ return `<div class="card"><h2>Split your ${p.lumpWord} of ${inr(amt)}</h2><p class="sub">Start from the suggestion, then drag to try your own.</p>
+  <div class="split"><div><div class="alloc">${rows}${slider('buffer','Add to emergency savings',amt,A.buffer||0,`Savings now ${inr(p.savings)} · savings account`)}</div>
+   <div class="left ${inv<0?'bad':''}" id="leftBox"><span id="leftLbl">${inv<0?'Over by':'Left to invest'}</span><span id="o-inv">${inr(Math.abs(inv))}</span></div>${retCtl()}
+   <button class="btn ghost" type="button" data-act="suggest">Use suggested split</button></div>
+   <div><div class="lbl" style="margin-top:0">Why this split</div><ul class="why" id="whyList">${(S.why||[]).map(w=>`<li>${w}</li>`).join('')||'<li>Your own split: press "Use suggested split" to see the reasoning again.</li>'}</ul></div></div></div>`;}
+function prepayCard(p){const h=homeDebt();if(!h)return '';return `<div class="card"><h2>Prepay your home loan</h2><p class="sub">Amount ${S.parsed.amtSrc}. Drag to compare.</p>
+ <div class="alloc">${slider('home','Prepay from savings',Math.min(h.bal,p.savings),S.alloc.home||0,`Loan ${inr(h.bal)} at ${h.rate}% · savings ${inr(p.savings)} · savings account`)}</div>${retCtl()}</div>`;}
+
+/* ---------- pane 3: act ---------- */
+function actHTML(){
+ const p=P[S.p],r=S.parsed,A=S.alloc,h=homeDebt();
+ if(S.mode==='fixed')return `<div class="empty">In the fixed layout, there's no single place to act. The customer opens each module, works out the numbers, then finds the payment page for each step separately.</div>`;
+ if(!r||r.msg)return `<div class="empty">Nothing to act on yet. Ask a question to open a decision.</div>${rmBtn()}`;
+ const kp=[],lines=[];let canAct=true,note='';
+ const pmSeg=h&&(A.home||0)>0?`<div class="opt"><span style="font-size:13.5px">After prepaying, keep</span><div class="seg" role="group" aria-label="Prepayment effect"><button type="button" data-pm="tenure" aria-pressed="${S.prepayMode==='tenure'}">EMI, cut tenure</button><button type="button" data-pm="emi" aria-pressed="${S.prepayMode==='emi'}">tenure, cut EMI</button></div></div>`:'';
+ const loanKpi=()=>{const x=prepay(h,A.home||0,S.prepayMode);return S.prepayMode==='tenure'?`<div class="kpi"><div class="v">${ym(x.n1)}</div><div class="l">home loan ends${A.home?`, ${dur(x.n0-x.n1)} sooner`:''}</div><span class="src">loan account + calculator</span></div>`:`<div class="kpi"><div class="v">${inr(x.emi1)}/mo</div><div class="l">new EMI, down from ${inr(x.emi0)}</div><span class="src">loan account + calculator</span></div>`;};
+ if(r.intent==='lump'||r.intent==='prepay'){
+  const amt=r.intent==='lump'?r.amt:(A.home||0),inv=r.intent==='lump'?amt-usedOf(p,A):0;let saved=0;
+  p.debts.forEach(d=>{const X=A[d.id]||0;if(!X)return;saved+=d.id==='card'?X*d.rate/100:prepay(d,X,d.id==='home'?S.prepayMode:'tenure').saved;});
+  kp.push(`<div class="kpi"><div class="v">${lakh(saved)}</div><div class="l">interest avoided</div><span class="src">standard loan calculator</span></div>`);
+  if(h)kp.push(loanKpi());
+  kp.push(`<div class="kpi"><div class="v">${(p.savings/outflow(p,{})).toFixed(1)} → ${runway(p,A).toFixed(1)} mo</div><div class="l">runway if income stops</div><span class="src">savings + monthly outflow</span></div>`);
+  if(r.intent==='lump')kp.push(`<div class="kpi"><div class="v">${inv>0?lakh(inv*Math.pow(1+S.ret/100,p.H)):'₹0'}</div><div class="l">${inv>0?`${inr(inv)} invested, in ${p.H} years at ${S.ret}%`:'nothing left over to invest'}</div><span class="src as">assumed return, not guaranteed</span></div>`);
+  p.debts.forEach(d=>{if(A[d.id])lines.push([`${d.id==='home'?'Prepay':'Pay off'} ${d.name.toLowerCase()}`,A[d.id]]);});
+  if(A.buffer)lines.push(['Move to savings',A.buffer]);
+  if(inv>0)lines.push(['Invest (pick a fund next)',inv]);
+  if(inv<0){canAct=false;note=`The split is ${inr(-inv)} over the ${p.lumpWord}. Lower one of the amounts.`;}
+  if(!lines.length){canAct=false;note='Nothing in the plan yet. Move a slider.';}
+  if(r.intent==='prepay'&&runway(p,A)<S.months-0.05)note=`Heads up: paying this from savings leaves ${runway(p,A).toFixed(1)} months of runway, below your ${S.months}-month target.`;
+ }else if(r.intent==='stress'){
+  const need=Math.max(0,Math.ceil((S.months*outflow(p,{})-p.savings)/1000)*1000);
+  kp.push(`<div class="kpi"><div class="v">${(p.savings/outflow(p,{})).toFixed(1)} months</div><div class="l">your savings cover today</div><span class="src">savings + monthly outflow</span></div>`);
+  if(need>0)lines.push([`Sweep to savings to reach ${S.months} months`,need]);else{canAct=false;note=`You're already covered for ${S.months} months.`;}
+ }else if(r.intent==='drift'){
+  const d=p.port.actual-p.port.target,mv=Math.abs(d)/100*p.port.value;
+  kp.push(`<div class="kpi"><div class="v">${d>0?'+':''}${d} pts</div><div class="l">equity vs your plan</div><span class="src">linked investments</span></div>`);
+  if(Math.abs(d)>=3)lines.push([d>0?'Switch equity fund → debt fund':'Switch debt fund → equity fund',mv]);else{canAct=false;note='Within 3 points of plan. Nothing to do.';}
+ }else if(r.intent==='goal'){
+  const g=p.goal,sip=Math.ceil(sipNeeded(g)/500)*500;
+  kp.push(`<div class="kpi"><div class="v">${lakh(goalFV(g))}</div><div class="l">projected by ${g.year}, of ${lakh(g.need)}</div><span class="src as">return: your assumption</span></div>`);
+  if(sip>g.sip)lines.push([`Raise monthly SIP from ${inr(g.sip)} to`,sip]);else{canAct=false;note="You're on track. No change needed.";}
+ }
+ const total=lines.reduce((s,l)=>s+l[1],0);
+ return `<div class="kpis">${kp.join('')}</div>${pmSeg}
+  <div class="lbl">Your plan</div>${lines.length?`<dl class="sum">${lines.map(([a,b])=>`<dt>${a}</dt><dd>${inr(b)}</dd>`).join('')}${lines.length>1?`<dt class="tot">Total</dt><dd class="tot">${inr(total)}</dd>`:''}</dl>`:''}${note?`<div class="empty" style="margin-top:8px">${note}</div>`:''}
+  ${canAct?`<label class="consent"><input type="checkbox" id="consent" ${S.consent?'checked':''}> I've read this summary. I understand investment returns aren't guaranteed and prepayment charges may apply.</label>
+  <div class="stack"><button class="btn red" type="button" data-act="confirm" ${S.consent?'':'disabled'}>Confirm and authenticate</button>${rmBtn(true)}</div>`:rmBtn()}
+  ${S.status?`<div class="status" role="status">${S.status}</div>`:''}`;
+}
+const rmBtn=(inStack)=>`${inStack?'':'<div class="stack" style="margin-top:12px">'}<button class="btn ghost" type="button" data-act="rm">Talk to my relationship manager</button>${inStack?'':'</div>'}`;
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+function renderAsk(){
+ $('personaSeg').innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-p="${k}" aria-pressed="${S.p===k}" title="${v.tag}">${v.name}</button>`).join('');
+ $('mFixed').setAttribute('aria-pressed',String(S.mode==='fixed'));$('mQuery').setAttribute('aria-pressed',String(S.mode==='query'));
+ $('sugs').innerHTML=sugsFor(S.p).map((t,i,a)=>`<button type="button" class="sug${i===a.length-1?' warn':''}" data-q="${t}" aria-pressed="${t===S.q}">${t}</button>`).join('');
+ const r=S.parsed,u=$('understood');
+ if(S.mode==='fixed'){u.innerHTML=`<div class="understood"><span class="pill">Fixed layout: no routing</span></div>`;return;}
+ if(!r){u.innerHTML='';return;}
+ if(r.msg){u.innerHTML=`<div class="fallback" role="status"><b>Nothing opened.</b> ${r.msg}</div>`;return;}
+ u.innerHTML=`<div class="understood" role="status"><span class="pill">${r.label}</span>${r.amt?`<span class="pill">${inr(r.amt)}</span><span class="k">Amount ${r.amtSrc}.</span>`:''}<span class="k">Opened ${r.mods.length} of 6 modules:</span>${r.mods.map(m=>`<span class="pill red">${MODS[m]}</span>`).join('')}</div>`;
+}
+function modsFor(keys){const p=P[S.p],r=S.parsed,X=S.alloc.home||0,inv=r&&r.intent==='lump'?Math.max(0,r.amt-usedOf(p,S.alloc)):X;
+ const M={debt:()=>modDebt(p),loan:()=>modLoan(p,X),inv:()=>modInv(p,inv||X),stress:()=>modStress(p),drift:()=>modDrift(p),goal:()=>modGoal(p)};
+ return keys.map(k=>`<div class="card" id="m-${k}">${M[k]()}</div>`).join('');}
+function render(){
+ renderAsk();const p=P[S.p],r=S.parsed,d=$('decide');
+ if(S.mode==='fixed'){const keep=S.alloc;S.alloc={};$('decideMeta').textContent='all 6 modules, no routing';
+  d.innerHTML=`<div class="mods" style="margin-top:0">${Object.keys(MODS).map(k=>`<div class="card">${({debt:()=>modDebt(p),loan:()=>modLoan(p,100000),inv:()=>modInv(p,100000),stress:()=>modStress(p),drift:()=>modDrift(p),goal:()=>modGoal(p)})[k]()}</div>`).join('')}</div>`;S.alloc=keep;}
+ else if(!r||r.msg){$('decideMeta').textContent='';d.innerHTML=`<div class="empty">No modules opened. Ask a question in pane 1, or pick a suggestion.</div>`;}
+ else{$('decideMeta').textContent=`${r.mods.length} of 6 modules`;
+  d.innerHTML=(r.intent==='lump'?splitCard(p,r.amt):r.intent==='prepay'?prepayCard(p):'')+`<div class="mods" ${r.intent==='lump'||r.intent==='prepay'?'':'style="margin-top:0"'}>${modsFor(r.mods)}</div>`;}
+ $('act').innerHTML=actHTML();
+}
+function refreshLive(){const p=P[S.p],r=S.parsed;
+ if(!r||!(r.intent==='lump'||r.intent==='prepay'))return render();
+ Object.keys(S.alloc).forEach(k=>{const o=$('o-'+k);if(o)o.textContent=inr(S.alloc[k]);});
+ if(r.intent==='lump'){const inv=r.amt-usedOf(p,S.alloc);$('o-inv').textContent=inr(Math.abs(inv));$('leftBox').className='left'+(inv<0?' bad':'');$('leftLbl').textContent=inv<0?'Over by':'Left to invest';}
+ const keys=r.mods;const tmp=document.createElement('div');tmp.innerHTML=modsFor(keys);
+ keys.forEach(k=>{const el=$('m-'+k),n=tmp.querySelector('#m-'+k);if(el&&n)el.innerHTML=n.innerHTML;});
+ $('act').innerHTML=actHTML();
+}
+function ask(t){
+ S.q=t;$('q').value=t;S.mode='query';S.parsed=route(t);S.consent=false;S.status='';
+ const p=P[S.p];S.alloc={buffer:0};p.debts.forEach(d=>S.alloc[d.id]=0);S.why=[];
+ if(S.parsed.intent==='lump'){const g=suggest(p,S.parsed.amt);S.alloc=g.a;S.why=g.why;}
+ if(S.parsed.intent==='prepay'&&homeDebt())S.alloc.home=Math.min(S.parsed.amt,homeDebt().bal,p.savings);
+ render();
+}
+function setPersona(k){const p=P[k];S.p=k;S.ret=p.ret;S.prepayMode=p.prepayMode;ask(sugsFor(k)[0]);}
+
+/* ---------- events ---------- */
+$('qForm').addEventListener('submit',e=>{e.preventDefault();const t=$('q').value.trim();if(t)ask(t);});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('qForm').requestSubmit();}});
+$('sugs').addEventListener('click',e=>{const b=e.target.closest('.sug');if(b)ask(b.dataset.q);});
+$('personaSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPersona(b.dataset.p);});
+$('mFixed').addEventListener('click',()=>{S.mode='fixed';render();});
+$('mQuery').addEventListener('click',()=>{if(S.mode==='fixed'){S.mode='query';if(!S.parsed)S.parsed=route(sugsFor(S.p)[0]);render();}});
+document.addEventListener('input',e=>{const t=e.target,r=S.parsed;
+ if(t.type==='range'&&r){const p=P[S.p];S.alloc[t.dataset.k]=Number(t.value);
+  if(r.intent==='lump'){const over=usedOf(p,S.alloc)-r.amt;if(over>0){S.alloc[t.dataset.k]-=over;t.value=S.alloc[t.dataset.k];}
+   if(S.why.length){S.why=[];$('whyList').innerHTML='<li>Your own split: press "Use suggested split" to see the reasoning again.</li>';}}
+  S.consent=false;S.status='';refreshLive();}
+ if(t.id==='ret'){const v=parseFloat(t.value);if(!isNaN(v)&&v>=0&&v<=30){S.ret=v;refreshLive();}}
+});
+document.addEventListener('change',e=>{if(e.target.id==='consent'){S.consent=e.target.checked;const b=document.querySelector('[data-act="confirm"]');if(b)b.disabled=!S.consent;}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.act==='suggest'){const g=suggest(P[S.p],S.parsed.amt);S.alloc=g.a;S.why=g.why;S.consent=false;S.status='';render();}
+ if(b.dataset.pm){S.prepayMode=b.dataset.pm;refreshLive();}
+ if(b.dataset.mo){S.months=Number(b.dataset.mo);refreshLive();}
+ if(b.dataset.act==='confirm'){S.status='<b>Prototype ends here.</b> The live product hands each step to the bank\'s standard authentication (OTP or device binding), and nothing moves until you approve it. Nothing has moved.';$('act').innerHTML=actHTML();}
+ if(b.dataset.act==='rm'){S.status='<b>Sent to your relationship manager</b> (in the live product): your question, this plan and the numbers behind it, so you don\'t have to explain it again. Expect a call back today, 4 to 6 pm. In this prototype, nothing is sent.';$('act').innerHTML=actHTML();}
+});
+
+setPersona('meera');
+}
+</script>
+</body>
+</html>

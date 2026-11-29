@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axis Bank internet banking case · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">GenAI</span><span class="tag">Fintech</span><span class="tag">User research</span></div>
+ <h1>Axis Bank internet banking: an AI query bar that opens only the screens a money decision needs</h1>
+ <p class="sum">Customers left internet banking for fintech apps whenever a decision got big. I designed a GenAI decision workspace that sends each question to the 2–3 modules that answer it. In a 12-user test it cut time-to-answer by 59%, and the VP – Retail Channels adopted it.</p>
+ <div class="meta"><div><span>Role</span>GenAI Product Intern</div><div><span>Team</span>Business Solutions Group, Mumbai</div><div><span>When</span>May–Jul 2026</div><div><span>Status</span>Adopted by VP – Retail Channels</div></div>
+ <div class="reads"><div class="read"><b>11.2 → 4.6 min</b><span>time-to-answer, 12-user test (−59%)</span></div><div class="read"><b>−40%</b><span>wrong-module lookups</span></div><div class="read"><b>2–3 of 6</b><span>modules opened per question</span></div></div>
+</div></header>
+
+<section class="band steel" id="prototype"><div class="wrap">
+ <div class="proto">
+  <div class="shot"><img src="../../assets/img/axis.jpg" alt="Decision Studio: Ask, Decide and Act panes"></div>
+  <div class="txt"><span class="tag red" style="width:max-content">Working prototype</span><h3>Financial Decision Studio</h3>
+   <p>Three panes, as designed: <b>Ask</b> a question in plain English, <b>Decide</b> with only the modules it needs, then <b>Act</b> in the same flow, with consent and a relationship-manager handoff.</p>
+   <p class="small">Try "I got a ₹6 lakh bonus" or switch to the 63-year-old retired customer. Toggle "Fixed layout" to feel the before.</p>
+   <div class="btns"><a class="btn red" href="../../axis/index.html">Open the studio</a></div></div>
+ </div>
+</div></section>
+
+<main class="band"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#did">What I did</a><a href="#pos">POS onboarding</a><a href="#result">Result</a></nav>
+ <article class="prose">
+  <h2 id="problem">Problem</h2>
+  <p>The mandate was to grow internet banking (web) usage. Six months of app-vs-web retention showed drop-offs in the complex web modules, roughly 15% usage headroom.</p>
+  <p>I ran 15 customer interviews and a 220-response survey, and mapped 1,200+ reviews into pain-point themes. The pattern was consistent. For multi-product decisions, such as prepaying a loan vs investing vs clearing a card, web banking had no answer. Customers hopped across screens or left for fintech tools.</p>
+  <h2 id="insight">Insight</h2>
+  <p class="insight">The web's advantage over the phone is room to show a decision, not a list. One question needs two or three views, not six.</p>
+  <h2 id="did">What I did</h2>
+  <ul>
+   <li><b>Scoped to decisions, not features.</b> Only what a phone can't show as a list made the cut, which gave 6 modules. I rejected the alternative of porting the app to the web.</li>
+   <li><b>AI that routes, not chats.</b> The query bar assembles 2–3 of the 6 modules instead of writing a free-text answer, so it can't invent a number.</li>
+   <li><b>Hallucination safeguards.</b> Routing goes only to existing modules; rates and EMIs come from bank systems; RAG answers come only from approved documents, with a fallback when unsure.</li>
+   <li><b>Prototype first.</b> I prototyped the loan visualisations, such as the amortisation ladder, and tested them with users before anything was built.</li>
+   <li><b>Distribution.</b> Single-use links in monthly push alerts open the decision, pre-loaded, on desktop. That turns alerts into a web funnel.</li>
+  </ul>
+  <h2 id="pos">Merchant POS onboarding</h2>
+  <p>A second project in the same internship, now a case study of its own: <a href="../axis-pos/index.html">a Sarvam AI voice copilot that helps small merchants finish POS onboarding in their own language</a>.</p>
+  <h2 id="result">Result</h2>
+  <div class="result"><p style="margin:0">In a 12-user test against the earlier layout, time-to-answer fell from 11.2 to 4.6 minutes (−59%), with 40% fewer wrong-module lookups. The VP – Retail Channels adopted the workspace.</p></div>
+  <p class="small">The prototype is a concept rebuilt for this portfolio. It doesn't use Axis branding or bank data.</p>
+  <div class="next"><a href="../../index.html#work">← All work</a><a href="../axis-pos/index.html">Next: Axis Bank POS onboarding →</a></div>
+ </article>
+</div></main>
+</body>
+</html>

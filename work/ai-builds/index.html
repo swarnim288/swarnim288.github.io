@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI builds · Swarnim Jain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="wrap">
+ <a class="me" href="../../index.html">Swarnim Jain</a>
+ <a href="../../index.html#work" aria-current="page">Work</a>
+ <a href="../../index.html#about">About</a>
+ <a href="../../index.html#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap chead">
+ <a class="crumb" href="../../index.html#work">← All case studies</a>
+ <div class="tags" style="margin-bottom:14px"><span class="tag">LLM routing</span><span class="tag">Evals</span><span class="tag">Agents</span></div>
+ <h1>AI builds: where LLMs break, and how to measure it</h1>
+ <p class="sum">Things I built myself to understand LLM products from the inside: a personal-finance copilot with a measured routing evaluation, a customer-support agent with guardrails, and a demand-forecasting model.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap cbody">
+ <nav class="toc" aria-label="On this page"><a href="#moneypilot">MoneyPilot</a><a href="#agentdesk">AgentDesk</a><a href="#forecast">Demand forecasting</a><a href="#research">Research</a></nav>
+ <article class="prose">
+  <h2 id="moneypilot">MoneyPilot: an AI personal-finance decision copilot</h2>
+  <p class="small">Personal project · Python, OpenAI and Gemini APIs, SQLite, Streamlit</p>
+  <p>An English and Hinglish LLM router across 5 finance modules. The LLM extracts the numbers and deterministic code does the maths, so the copilot can't make up a figure.</p>
+  <h3 style="font-size:17px;margin:18px 0 10px">Routing accuracy on 60 unseen queries</h3>
+  <div class="bars" role="img" aria-label="Keyword rules fell from 90% to 60% on rephrased queries; LLM routing held 81%">
+   <div class="brow"><span>Keyword rules, original wording</span><div class="btrack"><i style="width:90%"></i></div><b>90%</b></div>
+   <div class="brow"><span>Keyword rules, rephrased</span><div class="btrack"><i style="width:60%"></i></div><b>60%</b></div>
+   <div class="brow hi"><span>LLM routing, rephrased</span><div class="btrack"><i style="width:81%"></i></div><b>81%</b></div>
+  </div>
+  <p style="margin-top:14px">The trade-off: LLM routing ran at about 2× the latency. I also logged onboarding friction across 3 LLM APIs (keys, docs, errors) and debugged rate-limit and malformed-JSON failures in Postman.</p>
+
+  <h2 id="agentdesk">AgentDesk: an AI customer-support agent</h2>
+  <p class="small">Jun–Aug 2026 · Next.js, FastAPI, LangGraph, MongoDB, Redis</p>
+  <p>A full-stack support agent that routes intents, calls tools, applies guardrails and hands off to a human when it should.</p>
+  <div class="tree">Customer message → intent routing → tool call → guardrail check → answer <span class="neg">or escalate to a human</span></div>
+
+  <h2 id="forecast">E-commerce demand forecasting</h2>
+  <p class="small">SARIMA, XGBoost, LSTM · Walmart M5</p>
+  <p>Store-level demand forecasts with uncertainty ranges, then safety stock that cut inventory cost at the same service level.</p>
+
+  <h2 id="research">Research</h2>
+  <ul>
+   <li><b>Trial duration confounds jerk-based skill metrics in robot-assisted surgery</b> (preprint, Jul 2026): a reported 41% skill effect fell to 6.5% (p = 0.108) once trial duration was controlled.</li>
+   <li><b>Master's thesis</b>: a 2D viscoelastic soft-tissue simulator built in PyTorch, matching Hertz contact theory within 0.4%, now benchmarking classical against graph-neural-network surrogates for real-time surgical simulation.</li>
+   <li><b>Rice husk to sensor</b>: a flexible ultrasonic sensor from rice-husk cellulose, reaching about 4 MHz at about 82% lower cost than industry-grade sensors.</li>
+  </ul>
+  <div class="next"><a href="../strategy/index.html">← Strategy shorts</a><a href="../axis/index.html">Back to: Axis Bank →</a></div>
+ </article>
+</div></main>
+</body>
+</html>
