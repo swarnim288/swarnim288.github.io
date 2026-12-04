@@ -66,6 +66,11 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
 th{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;border-top:0;color:var(--soft);font-size:13.5px}
 td:first-child{font-weight:600;width:38%}
+/* Part labels: what was proposed at Axis vs. built afterwards */
+.part{font:600 13.5px Inter,sans-serif;color:var(--red);margin:0 0 6px}
+.part+h2{margin-top:0}
+.divider{border-top:1px solid var(--line);margin:48px 0 26px}
+.prose h3{font-size:19px;margin:26px 0 10px}
 @media(max-width:900px){
  .lanes{display:block;padding:12px}
  .lab{display:none}
@@ -104,9 +109,9 @@ td:first-child{font-weight:600;width:38%}
  <a class="crumb" href="../../index.html#work">← All case studies</a>
  <div class="tags" style="margin-bottom:14px"><span class="tag">Voice AI</span><span class="tag">Fintech</span><span class="tag">Onboarding</span></div>
  <h1>Axis Bank POS onboarding: helping small merchants sign up in their own language</h1>
- <p class="sum">Small merchants stall in self-serve POS signup because the forms assume English banking terms and paperwork, not because they're ineligible. I designed an AI help layer for the existing journey: a Sarvam AI voice and text copilot, OCR auto-fill and consented auto-fetch. Every decision stays with the bank. The design cuts the fields a merchant types from 12 to 7, and it was proposed for production.</p>
- <div class="meta"><div><span>Role</span>GenAI Product Intern</div><div><span>Team</span>Business Solutions Group, Mumbai</div><div><span>When</span>May–Jul 2026</div><div><span>Status</span>Design proposed for production</div></div>
- <div class="reads"><div class="read"><b>12 → 7</b><span>fields a merchant types, by design</span></div><div class="read"><b>0</b><span>PAN, Aadhaar or account numbers sent to the AI</span></div><div class="read"><b>Voice + text</b><span>help in the merchant's language at every step</span></div></div>
+ <p class="sum">Small merchants stall in self-serve POS signup because the forms assume English banking terms and paperwork, not because they're ineligible. I designed an AI help layer for the existing journey: a Sarvam AI voice and text copilot, OCR auto-fill and consented auto-fetch. Every decision stays with the bank. The design cuts the fields a merchant types from 12 to 7, and it was proposed for production. After the internship, I built and tested the hardest step on my own: capturing PAN, GSTIN and IFSC by voice when OCR and auto-fetch can't fill them.</p>
+ <div class="meta"><div><span>Role</span>GenAI Product Intern</div><div><span>Team</span>Business Solutions Group, Mumbai</div><div><span>When</span>May–Jul 2026, follow-up Dec 2026</div><div><span>Status</span>Design proposed; ID capture built and simulated</div></div>
+ <div class="reads"><div class="read"><b>12 → 7</b><span>fields a merchant types, by design</span></div><div class="read"><b>0</b><span>PAN, Aadhaar or account numbers sent to the language model</span></div><div class="read"><b>14.3% → 0.3%</b><span>wrong PAN saves when PAN comes from the GSTIN (simulated)</span></div></div>
 </div></header>
 
 <section class="band steel" id="journey"><div class="wrap">
@@ -125,8 +130,9 @@ td:first-child{font-weight:600;width:38%}
 </div></section>
 
 <main class="band"><div class="wrap cbody">
- <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#design">What I designed</a><a href="#hears">What the merchant hears</a><a href="#hood">Under the hood</a><a href="#measure">Measuring it</a><a href="#beyond">Beyond Axis</a><a href="#status">Status</a></nav>
+ <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#design">What I designed</a><a href="#hears">What the merchant hears</a><a href="#hood">Under the hood</a><a href="#measure">Measuring it</a><a href="#voice-ids">Part 2: IDs by voice</a><a href="#voice-results">Simulated results</a><a href="#voice-cost">What a call costs</a><a href="#voice-code">The code</a><a href="#beyond">Beyond Axis</a><a href="#status">Status</a></nav>
  <article class="prose">
+  <p class="part">Part 1 · Proposed at Axis Bank, May–Jul 2026</p>
   <h2 id="problem">Problem</h2>
   <p>Axis Bank's Sarathi platform already makes POS onboarding paperless: real-time database checks, live video verification and no field visit. But a merchant can be fully eligible and still stall halfway. They don't know where to find their GSTIN. They don't see why they must type an address that's already on their document. A field fails and the error doesn't say why. The merchant agreement is long and in English.</p>
   <p>None of these is a KYC problem. They're help problems, in the merchant's own language.</p>
@@ -190,12 +196,104 @@ td:first-child{font-weight:600;width:38%}
    <li><b>Cost:</b> support calls and branch help per application.</li>
   </ul>
 
+  <div class="divider"></div>
+  <p class="part">Part 2 · Built after the internship, independently. No Axis data, systems or branding.</p>
+  <h2 id="voice-ids">Capturing IDs by voice, without getting them wrong</h2>
+  <p>The design above keeps IDs off voice: OCR and consented auto-fetch fill them. That leaves gaps. A photo is blurry, the documents aren't to hand, or the merchant is onboarding over a phone call. Typing a 15-character GSTIN on a phone is exactly where they'd stall again. So I built and tested the hardest piece on its own: getting a spoken PAN, GSTIN or IFSC right.</p>
+  <p class="insight">Speech AI hears and speaks; rules decide what is true. The language model still never sees an ID.</p>
+
+  <h3>Why it's hard</h3>
+  <ul>
+   <li><b>One wrong character makes the whole ID wrong,</b> and a wrong PAN or bank account is worse than a failed call, because nobody notices until KYC or a payout fails.</li>
+   <li><b>Letters and digits sound alike on a phone line:</b> B/D/P/V, M/N, 5/9, and Hindi saat/aath.</li>
+   <li><b>People say IDs many ways:</b> "double nine", "nau chhe", "B for Bombay", or restarting halfway through.</li>
+   <li><b>Sarvam's realtime speech-to-text returns one transcript,</b> with no confidence scores or alternative readings to fall back on.</li>
+  </ul>
+
+  <h3>What I built</h3>
+  <div class="parts">
+   <div><b>Spoken-ID parser</b><span>Turns "two seven A A P F U, nau chhe..." into characters: English and Hindi numbers, Devanagari, "double" and "triple", cue words, fillers and self-corrections.</span></div>
+   <div><b>ID rules</b><span>Format and slot rules, the PAN holder letter, GST state codes, the GSTIN checksum and known bank codes. They decide validity, not the model.</span></div>
+   <div><b>Repair engine</b><span>When an ID fails its rules, it tries sound-alike swaps and keeps only versions that pass. This stands in for the missing confidence scores.</span></div>
+   <div><b>Clarification policy</b><span>Asks the smallest question that settles the doubt: one character, then one chunk, then the whole ID. Nothing is saved without a yes, and after three failed rounds it offers a typing link or a person.</span></div>
+  </div>
+
+  <h3>What the merchant hears</h3>
+  <div class="chat">
+   <div class="ex"><span class="step">GSTIN · one letter misheard · the checksum finds it</span>
+    <p class="bub me">"two seven A A D F U zero nine three nine F one Z V"</p>
+    <p class="bub ai"><b>Agent</b>"I heard D as the 5th character, but the number only works with P as in Pune. So it would be 2 7, A A P F U, 0 9 3 9, F 1 Z V. Is that correct?"</p></div>
+   <div class="ex"><span class="step">PAN · two readings are close · ask about one character</span>
+    <p class="bub me">"A A B D U 9 6 0 3 R"</p>
+    <p class="bub ai"><b>Agent</b>"Just to check the 4th character: was it B as in Bombay, or T as in Thane?"</p></div>
+   <div class="ex"><span class="step">IFSC · unknown bank code</span>
+    <p class="bub me">"U T I D zero zero zero zero one two three"</p>
+    <p class="bub ai"><b>Agent</b>"U T I D isn't a bank code I know. Did you mean U T I B, Axis Bank? That makes it U T I B, 0, 0 0 0 1 2 3. Is that correct?"</p></div>
+  </div>
+  <p class="small">Replies produced by the built logic from text transcripts; the live audio pipeline is the next stage.</p>
+
+  <h3>The principle from Part 1 still holds</h3>
+  <div class="sees">
+   <div class="yes"><b>The language model sees</b><ul><li>Which field is being captured, and its state (heard, validated, confirmed)</li><li>The last few turns, with IDs masked</li><li>The actions it may request: go back, repeat, hand off</li></ul></div>
+   <div class="no"><b>It never sees or does</b><ul><li>Any ID's characters: the rules handle ID turns</li><li>Writing or "correcting" an ID itself</li><li>Saving anything without the merchant's yes</li></ul></div>
+  </div>
+  <p>Speech-to-text does hear the ID, so on this path it runs in the bank-hosted option above, and IDs are masked in every log and dashboard.</p>
+
+  <h3 id="voice-results">Simulated results</h3>
+  <p>2,000 simulated calls per flow. Each has one character swapped for a sound-alike, and a simulated merchant who answers questions truthfully but misses a wrong plain read-back 20% of the time.</p>
+  <div class="tbl"><table>
+   <thead><tr><th>Field and flow</th><th>Saved right</th><th>Saved wrong</th></tr></thead>
+   <tbody>
+    <tr><td>GSTIN</td><td>97.7%</td><td>0.1%</td></tr>
+    <tr><td>PAN, asked directly</td><td>77.5%</td><td>14.3%</td></tr>
+    <tr><td>PAN, taken from inside the GSTIN</td><td>99.5%</td><td>0.3%</td></tr>
+    <tr><td>IFSC</td><td>79.5%</td><td>11.9%</td></tr>
+   </tbody>
+  </table></div>
+  <p><b>The finding:</b> PAN has no checksum, so a misheard digit still looks like a valid PAN, and only the merchant's attention can catch it. GSTIN has a checksum, and characters 3–12 of a GSTIN are the PAN. Asking for the GSTIN first and offering the PAN inside it for a yes is far safer than asking for the PAN. IFSC has the same weakness as PAN, so it needs RBI's full branch list before any pilot.</p>
+  <p class="small">Errors are simulated from the same confusion table the repair uses, so real accuracy will be lower. The gap between flows is the finding, not the exact percentages.</p>
+
+  <h3 id="voice-cost">What a call costs</h3>
+  <p>A simulated full call (GSTIN, then the PAN from it, then IFSC) takes 7.5 agent turns and 2.6 minutes, and costs about ₹6.45 in voice services:</p>
+  <div class="bars" role="img" aria-label="Text-to-speech is 61% of voice cost per call; the language model is under 1%">
+   <div class="brow hi"><span>Text-to-speech</span><div class="btrack"><i style="width:61%"></i></div><b>₹3.93</b></div>
+   <div class="brow"><span>Speech-to-text</span><div class="btrack"><i style="width:21%"></i></div><b>₹1.38</b></div>
+   <div class="brow"><span>Telephony</span><div class="btrack"><i style="width:17%"></i></div><b>₹1.11</b></div>
+   <div class="brow"><span>Language model</span><div class="btrack"><i style="width:1%"></i></div><b>₹0.03</b></div>
+  </div>
+  <p>Counting human fallbacks at an assumed ₹40 each, a fully correct onboarding costs about ₹12.27. So the levers are pre-recording the fixed prompts (text-to-speech is the biggest line) and avoiding fallbacks (one costs about six calls). A cheaper language model is not a lever.</p>
+  <p class="small">Prices from Sarvam's public pricing pages; durations and the fallback cost are assumptions, all stated in the code.</p>
+
+  <h3>What's next</h3>
+  <ul>
+   <li><b>Live voice:</b> Pipecat with Sarvam's realtime speech-to-text and Bulbul, a longer end-of-turn pause while an ID is dictated, and response time logged at every stage.</li>
+   <li><b>Real speech:</b> recordings across states, to learn which characters really get confused and replace the hand-set table.</li>
+   <li><b>IFSC:</b> validate against RBI's full IFSC list.</li>
+  </ul>
+  <h3 id="voice-code">The code</h3>
+  <p>Plain Python with no dependencies; 45 tests pass. Each file opens on GitHub.</p>
+  <div class="tbl"><table>
+   <thead><tr><th>File</th><th>What it does</th></tr></thead>
+   <tbody>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/DECISIONS.md">DECISIONS.md</a></td><td>The product side: 11 decisions, each with its reasoning, trade-off and what still needs testing</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/validators.py">validators.py</a></td><td>PAN, GSTIN and IFSC rules, the GSTIN checksum, and cross-checks between fields</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/spoken.py">spoken.py</a></td><td>Turns a transcript into characters: Hindi and English numbers, cue words, self-corrections</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/repair.py">repair.py</a></td><td>The confusion table and the search for valid IDs within one or two likely mishearings</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/dialogue.py">dialogue.py</a></td><td>What the agent says next: confirm, propose a fix, ask one character, re-ask a chunk or fall back</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/bench_repair.py">bench_repair.py</a></td><td>The mishearing simulation and the PAN flow comparison behind the results table</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/cost_model.py">cost_model.py</a></td><td>Cost per call and per correct onboarding, with every price and assumption stated</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/tree/main/work/axis-pos/voice-id-capture/tests">tests/</a></td><td>The 45 tests, including GST's own sample GSTIN</td></tr>
+   </tbody>
+  </table></div>
+  <div class="btns"><a class="btn" href="https://github.com/swarnim288/swarnim288.github.io/tree/main/work/axis-pos/voice-id-capture">Browse the code on GitHub</a><a class="btn" href="voice-id-capture.zip" download>Download all files (.zip)</a></div>
+  <p class="small" style="margin-top:12px">To run it: <code>python3 demo.py</code> for sample conversations, <code>python3 bench_repair.py</code> for the simulation, <code>python3 -m pytest</code> for the tests.</p>
+
   <h2 id="beyond">Beyond Axis</h2>
   <p>The same problem shows up wherever India's small businesses and first-time customers meet a form: other banks' merchant acquiring, NBFC loan onboarding, fintech merchant signups and insurance KYC. The buyer is usually the head of merchant acquiring or digital onboarding, with security and compliance signing off. These are the questions a bank will ask first:</p>
   <div class="tbl"><table>
    <thead><tr><th>The bank asks</th><th>The design's answer</th></tr></thead>
    <tbody>
-    <tr><td>Will customer data leave the bank?</td><td>Only a minimised context goes to the model, never IDs or account numbers. It can also run inside the bank's own cloud.</td></tr>
+    <tr><td>Will customer data leave the bank?</td><td>Only a minimised context goes to the language model, never IDs or account numbers. If IDs are captured by voice, speech-to-text runs inside the bank's own cloud.</td></tr>
     <tr><td>What if the AI says something wrong?</td><td>It answers only from approved content, a policy check sits before every reply, and it can't change any record.</td></tr>
     <tr><td>Do we need a new platform?</td><td>No. It sits inside the existing journey, which works unchanged if the AI is off.</td></tr>
     <tr><td>How do we start small?</td><td>Pilot one language on the documents step and compare completion against the current flow.</td></tr>
@@ -203,8 +301,8 @@ td:first-child{font-weight:600;width:38%}
   </table></div>
 
   <h2 id="status">Status</h2>
-  <div class="result"><p style="margin:0">Design proposed for production. It hasn't been built or deployed, so there are no live results yet. "12 → 7" is the number of fields a merchant types in the design, not a measured outcome.</p></div>
-  <p class="small">No Axis branding or bank data is used on this page.</p>
+  <div class="result"><p style="margin:0 0 8px"><b>Part 1, at Axis:</b> design proposed for production. It hasn't been built or deployed, so there are no live results yet. "12 → 7" is the number of fields a merchant types in the design, not a measured outcome.</p><p style="margin:0"><b>Part 2, independent:</b> the ID capture logic is built, with 45 tests, a mishearing simulation and a cost model. Results are simulated; live audio and real-speech testing come next.</p></div>
+  <p class="small">No Axis branding or bank data is used on this page. Part 2 was built after the internship and was not part of the proposal to Axis.</p>
   <div class="next"><a href="../axis/index.html">← Axis Bank internet banking</a><a href="../novartis/index.html">Next: Novartis NEST 2.0 →</a></div>
  </article>
 </div></main>
