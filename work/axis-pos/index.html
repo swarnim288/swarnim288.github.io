@@ -130,7 +130,7 @@ td:first-child{font-weight:600;width:38%}
 </div></section>
 
 <main class="band"><div class="wrap cbody">
- <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#design">What I designed</a><a href="#hears">What the merchant hears</a><a href="#hood">Under the hood</a><a href="#measure">Measuring it</a><a href="#voice-ids">Part 2: IDs by voice</a><a href="#voice-results">Simulated results</a><a href="#voice-cost">What a call costs</a><a href="#beyond">Beyond Axis</a><a href="#status">Status</a></nav>
+ <nav class="toc" aria-label="On this page"><a href="#problem">Problem</a><a href="#insight">Insight</a><a href="#design">What I designed</a><a href="#hears">What the merchant hears</a><a href="#hood">Under the hood</a><a href="#measure">Measuring it</a><a href="#voice-ids">Part 2: IDs by voice</a><a href="#voice-results">Simulated results</a><a href="#voice-cost">What a call costs</a><a href="#voice-code">The code</a><a href="#beyond">Beyond Axis</a><a href="#status">Status</a></nav>
  <article class="prose">
   <p class="part">Part 1 · Proposed at Axis Bank, May–Jul 2026</p>
   <h2 id="problem">Problem</h2>
@@ -270,7 +270,23 @@ td:first-child{font-weight:600;width:38%}
    <li><b>Real speech:</b> recordings across states, to learn which characters really get confused and replace the hand-set table.</li>
    <li><b>IFSC:</b> validate against RBI's full IFSC list.</li>
   </ul>
-  <p><a href="https://github.com/swarnim288/voice-id-capture">Code, tests and the decisions log on GitHub →</a></p>
+  <h3 id="voice-code">The code</h3>
+  <p>Plain Python with no dependencies; 45 tests pass. Each file opens on GitHub.</p>
+  <div class="tbl"><table>
+   <thead><tr><th>File</th><th>What it does</th></tr></thead>
+   <tbody>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/DECISIONS.md">DECISIONS.md</a></td><td>The product side: 11 decisions, each with its reasoning, trade-off and what still needs testing</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/validators.py">validators.py</a></td><td>PAN, GSTIN and IFSC rules, the GSTIN checksum, and cross-checks between fields</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/spoken.py">spoken.py</a></td><td>Turns a transcript into characters: Hindi and English numbers, cue words, self-corrections</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/repair.py">repair.py</a></td><td>The confusion table and the search for valid IDs within one or two likely mishearings</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/idcapture/dialogue.py">dialogue.py</a></td><td>What the agent says next: confirm, propose a fix, ask one character, re-ask a chunk or fall back</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/bench_repair.py">bench_repair.py</a></td><td>The mishearing simulation and the PAN flow comparison behind the results table</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/blob/main/work/axis-pos/voice-id-capture/cost_model.py">cost_model.py</a></td><td>Cost per call and per correct onboarding, with every price and assumption stated</td></tr>
+    <tr><td><a href="https://github.com/swarnim288/swarnim288.github.io/tree/main/work/axis-pos/voice-id-capture/tests">tests/</a></td><td>The 45 tests, including GST's own sample GSTIN</td></tr>
+   </tbody>
+  </table></div>
+  <div class="btns"><a class="btn" href="https://github.com/swarnim288/swarnim288.github.io/tree/main/work/axis-pos/voice-id-capture">Browse the code on GitHub</a><a class="btn" href="voice-id-capture.zip" download>Download all files (.zip)</a></div>
+  <p class="small" style="margin-top:12px">To run it: <code>python3 demo.py</code> for sample conversations, <code>python3 bench_repair.py</code> for the simulation, <code>python3 -m pytest</code> for the tests.</p>
 
   <h2 id="beyond">Beyond Axis</h2>
   <p>The same problem shows up wherever India's small businesses and first-time customers meet a form: other banks' merchant acquiring, NBFC loan onboarding, fintech merchant signups and insurance KYC. The buyer is usually the head of merchant acquiring or digital onboarding, with security and compliance signing off. These are the questions a bank will ask first:</p>
